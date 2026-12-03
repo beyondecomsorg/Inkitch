@@ -438,40 +438,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Coupon Box (Cleanly Placed Below Nodes) -->
-  {%- if show_coupon -%}
-    <div class="cart-pb-coupon">
-      <div class="cart-pb-coupon-left">
-        <div class="cart-pb-coupon-tag-icon">
-          <!-- Tag filled icon -->
-          <svg viewBox="0 0 24 24">
-            <path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/>
-          </svg>
-        </div>
-        <div class="cart-pb-coupon-text">
-          <div class="cart-pb-coupon-title">
-            {{ coupon_prefix }}
-          </div>
-          <div class="cart-pb-coupon-sub">
-            {{ discount_txt }}
-          </div>
-        </div>
-      </div>
-
-      <div class="cart-pb-coupon-right">
-        <div class="cart-pb-coupon-pill" id="cart-pb-code-text">{{ active_code }}</div>
-        <button
-          class="cart-pb-coupon-btn"
-          type="button"
-          onclick="cpCopyCoupon(this, '{{ active_code }}')"
-          aria-label="Copy coupon code {{ active_code }}"
-        >
-          {{ coupon_btn }}
-        </button>
-      </div>
-    </div>
-  {%- endif -%}
 </div>
 
 <script>
@@ -490,57 +456,5 @@
       }
     }
   })();
-
-  if (typeof cpCopyCoupon === 'undefined') {
-    function cpCopyCoupon(btn, code) {
-      var targetCode = code || (document.getElementById('cart-pb-code-text') ? document.getElementById('cart-pb-code-text').textContent.trim() : '');
-      if (!targetCode) return;
-
-      function onCopied() {
-        btn.classList.add('copied');
-        btn.textContent = 'COPIED!';
-
-        /* Auto apply to checkout form if present */
-        var checkoutBtn = document.getElementById('CartDrawer-Checkout');
-        if (checkoutBtn && checkoutBtn.form) {
-          var existingInput = checkoutBtn.form.querySelector('input[name="discount"]');
-          if (!existingInput) {
-            existingInput = document.createElement('input');
-            existingInput.type = 'hidden';
-            existingInput.name = 'discount';
-            checkoutBtn.form.appendChild(existingInput);
-          }
-          existingInput.value = targetCode;
-        }
-
-        setTimeout(function() {
-          btn.classList.remove('copied');
-          btn.textContent = 'COPY';
-        }, 2500);
-      }
-
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(targetCode).then(onCopied).catch(function() {
-          cpFallbackCopy(targetCode, onCopied);
-        });
-      } else {
-        cpFallbackCopy(targetCode, onCopied);
-      }
-    }
-
-    function cpFallbackCopy(text, callback) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0;';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
-        document.execCommand('copy');
-      } catch (e) {}
-      document.body.removeChild(ta);
-      if (callback) callback();
-    }
-  }
 </script>
 {%- endif -%}
