@@ -12,34 +12,31 @@
     width: 100%;
     display: block;
     background-color: #f7f7f7;
-    padding-top: 0px;
-    padding-bottom: 0px;
+    padding: 15px 24px;
+    margin-top: 0;
+    margin-bottom: 0;
+    box-sizing: border-box;
   }
-
-
 
   .ai-latest-deals__heading-wrapper-{{ ai_gen_id }} {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 10px;
   }
 
   .ai-latest-deals__heading-{{ ai_gen_id }} {
     font-size: clamp(28px, 4vw, 36px);
     font-weight: 700;
     color: #111;
-    margin: 0 0 12px 0;
+    margin: 0 0 4px 0;
+    line-height: 1.15;
     position: relative;
     display: inline-block;
     font-family: var(--font-heading), serif;
   }
 
   .ai-latest-deals__heading-{{ ai_gen_id }}::after {
-    content: '';
-    display: block;
-    width: 70px;
-    height: 3px;
-    margin: 8px auto 0;
-    border-radius: 2px;
+    content: none;
+    display: none;
   }
 
   .ai-latest-deals__subtitle-{{ ai_gen_id }} {
@@ -260,15 +257,28 @@
     display: none;
   }
 
-  @media screen and (max-width: 749px) {
+  @media screen and (max-width: 989px) {
     .ai-latest-deals-{{ ai_gen_id }} {
-      padding: 40px 0;
-      padding-top: 0;
+      padding: 15px 20px;
     }
 
     .ai-latest-deals__heading-wrapper-{{ ai_gen_id }} {
-      padding: 0 15px;
-      margin-bottom: 24px;
+      margin-bottom: 12px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-latest-deals-{{ ai_gen_id }} {
+      padding: 15px 0;
+    }
+
+    .ai-latest-deals__heading-wrapper-{{ ai_gen_id }} {
+      padding: 0 16px;
+      margin-bottom: 12px;
+    }
+
+    .ai-latest-deals__heading-{{ ai_gen_id }} {
+      margin: 0 0 4px 0;
     }
 
     .ai-latest-deals__slider-wrapper-{{ ai_gen_id }} {
@@ -284,8 +294,8 @@
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      gap: 16px;
-      padding: 10px 15px 15px;
+      gap: 12px;
+      padding: 6px 16px 10px;
     }
 
     .ai-latest-deals__slider-{{ ai_gen_id }}::-webkit-scrollbar {

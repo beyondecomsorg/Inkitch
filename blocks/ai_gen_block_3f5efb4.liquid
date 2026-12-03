@@ -26,7 +26,7 @@
   .ai-why-inkitch-{{ ai_gen_id }} {
     display: block;
     width: 100%;
-    padding: 60px 24px !important;
+    padding: {{ block.settings.section_padding_top | default: 15 }}px 24px {{ block.settings.section_padding_bottom | default: 15 }}px !important;
     background: linear-gradient(135deg, #8b0000 0%, #c0000f 40%, #E30613 100%) !important;
     border-top: none !important;
     box-sizing: border-box;
@@ -206,7 +206,7 @@
   /* Mobile Layout Overrides (< 749px) */
   @media screen and (max-width: 749px) {
     .ai-why-inkitch-{{ ai_gen_id }} {
-      padding: 40px 16px !important;
+      padding: {{ block.settings.section_padding_top | default: 15 }}px 16px {{ block.settings.section_padding_bottom | default: 15 }}px !important;
     }
     .ai-why-inkitch-heading-{{ ai_gen_id }} {
       font-size: 26px !important;
@@ -959,9 +959,9 @@
       "type": "range",
       "id": "section_padding_top",
       "label": "Top padding",
-      "min": 20,
-      "max": 120,
-      "step": 10,
+      "min": 0,
+      "max": 100,
+      "step": 1,
       "unit": "px",
       "default": 60
     },
@@ -969,9 +969,9 @@
       "type": "range",
       "id": "section_padding_bottom",
       "label": "Bottom padding",
-      "min": 20,
-      "max": 120,
-      "step": 10,
+      "min": 0,
+      "max": 100,
+      "step": 1,
       "unit": "px",
       "default": 60
     }

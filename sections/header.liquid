@@ -40,6 +40,58 @@
     display: flex;
   }
 
+  /* Hamburger Menu Sale Badge (matching reference) */
+  .header__icon-hamburger-wrapper {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .header__menu-sale-badge {
+    position: absolute !important;
+    bottom: calc(50% + 6px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background-color: {{ section.settings.hamburger_sale_badge_bg | default: '#D2332D' }} !important;
+    color: {{ section.settings.hamburger_sale_badge_color | default: '#ffffff' }} !important;
+    font-size: 7.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    padding: 1.5px 4.5px !important;
+    border-radius: 999px !important;
+    letter-spacing: 0.2px !important;
+    text-transform: none !important;
+    pointer-events: none !important;
+    white-space: nowrap !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+    z-index: 2 !important;
+    font-family: var(--font-body-family), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  }
+
+  details[open] > .header__icon--menu .header__menu-sale-badge {
+    display: none !important;
+  }
+
+  .menu-drawer__sale-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: {{ section.settings.hamburger_sale_badge_bg | default: '#D2332D' }};
+    color: {{ section.settings.hamburger_sale_badge_color | default: '#ffffff' }};
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 2.5px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+    margin-left: 8px;
+    vertical-align: middle;
+    text-transform: none;
+  }
+
   .list-menu {
     list-style: none;
     padding: 0;
@@ -86,6 +138,10 @@
     margin-bottom: {{ section.settings.margin_bottom | times: 0.75 | round: 0 }}px;
   }
 
+  .shopify-section-header-sticky {
+    z-index: 10 !important;
+  }
+
   @media screen and (min-width: 750px) {
     .section-header {
       margin-bottom: {{ section.settings.margin_bottom }}px;
@@ -96,6 +152,51 @@
     .header {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+    .header__inline-menu > .list-menu--inline {
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    .header__inline-menu > .list-menu--inline > li {
+      flex-shrink: 0;
+    }
+
+    .header__inline-menu .header__menu-item {
+      white-space: nowrap;
+      padding: 0.8rem 0.55rem;
+      font-size: 1.15rem;
+      color: #000000;
+    }
+
+    .header__inline-menu .header__menu-item:hover {
+      color: #000000;
+    }
+
+    .header__inline-menu summary.list-menu__item {
+      padding-right: 1.7rem;
+    }
+
+    .header__inline-menu .header__menu-item .icon-caret {
+      right: 0.45rem;
+    }
+  }
+
+  @media screen and (min-width: 1200px) {
+    .header__inline-menu .header__menu-item {
+      padding: 0.9rem 0.85rem;
+      font-size: 1.3rem;
+    }
+
+    .header__inline-menu summary.list-menu__item {
+      padding-right: 2.1rem;
+    }
+
+    .header__inline-menu .header__menu-item .icon-caret {
+      right: 0.6rem;
     }
   }
 {%- endstyle -%}
@@ -540,6 +641,34 @@
       "id": "menu",
       "default": "main-menu",
       "label": "t:sections.header.settings.menu.label"
+    },
+    {
+      "type": "header",
+      "content": "Hamburger Menu Sale Badge"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_hamburger_sale_badge",
+      "default": true,
+      "label": "Show Sale Badge on Hamburger Menu"
+    },
+    {
+      "type": "text",
+      "id": "hamburger_sale_badge_text",
+      "default": "Sale",
+      "label": "Badge Text"
+    },
+    {
+      "type": "color",
+      "id": "hamburger_sale_badge_bg",
+      "default": "#D2332D",
+      "label": "Badge Background Color"
+    },
+    {
+      "type": "color",
+      "id": "hamburger_sale_badge_color",
+      "default": "#ffffff",
+      "label": "Badge Text Color"
     },
     {
       "type": "select",

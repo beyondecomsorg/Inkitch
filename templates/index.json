@@ -77,6 +77,143 @@
         "banner_height": "medium"
       }
     },
+    "1776874214582f2fe1": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_82b57c8_MKiQNN": {
+          "type": "ai_gen_block_82b57c8",
+          "settings": {
+            "heading": "New & Popular",
+            "heading_size": 32,
+            "heading_color": "#121212",
+            "tab_1_label": "New Arrivals",
+            "collection_1": "new-arrivals",
+            "tab_2_label": "Best Sellers",
+            "collection_2": "best-seller",
+            "tab_3_label": "Combos",
+            "collection_3": "combo",
+            "products_per_tab": 5,
+            "tab_font_size": 16,
+            "tab_color": "#666666",
+            "tab_active_color": "#121212",
+            "tab_active_underline_color": "#121212",
+            "tab_border_color": "#e0e0e0",
+            "card_background": "#ffffff",
+            "card_border_color": "#e0e0e0",
+            "product_title_color": "#121212",
+            "product_price_color": "#121212",
+            "quick_add_bg_color": "#ff0000",
+            "quick_add_icon_color": "#ffffff",
+            "sold_out_bg_color": "#4a4a4a",
+            "sold_out_text_color": "#ffffff",
+            "max_width": 1400
+          },
+          "blocks": {}
+        },
+        "ai_gen_block_7f2cc22_6mqtpt": {
+          "type": "ai_gen_block_7f2cc22",
+          "disabled": true,
+          "settings": {
+            "background_color": "#9f0a0a",
+            "label": "BACK IN STOCK",
+            "label_size": 12,
+            "label_color": "#ffffff",
+            "heading": "Everyday Essentials, Extraordinary Living",
+            "heading_size": 48,
+            "heading_color": "#ffffff",
+            "description": "Discover our premium stainless steel bottles crafted to keep your drinks fresh for hours. Sleek design, durable build, and perfect for home, office, gym, and travel.",
+            "description_size": 16,
+            "description_color": "#ffffff",
+            "text_padding": 60,
+            "button_text": "SHOP NOW",
+            "button_link": "shopify://collections/stainless-steel-bottle",
+            "button_text_size": 20,
+            "button_bg_color": "#ffffff",
+            "button_text_color": "#ff0000",
+            "lifestyle_image": "shopify://shop_images/458bbdaf-bf0b-45a7-890b-a2a53de6bee0.png",
+            "product_image": "shopify://shop_images/ChatGPT_Image_May_9_2026_04_55_52_PM.png"
+          },
+          "blocks": {}
+        },
+        "ai_gen_block_eaf3c45_3TN9X7": {
+          "type": "ai_gen_block_eaf3c45",
+          "settings": {
+            "title_text": "Top Picks for You",
+            "subtitle_text": "Handpicked essentials, just for you.",
+            "font_size": 40,
+            "font_weight": "700",
+            "line_height": "1.2",
+            "letter_spacing": 0,
+            "text_transform": "none",
+            "text_alignment": "center",
+            "desktop_width_percent": 100,
+            "padding_top": 15,
+            "padding_bottom": 15,
+            "text_color": "#121212"
+          },
+          "blocks": {}
+        },
+        "ai_gen_block_92036b8_6Cp8wU": {
+          "type": "ai_gen_block_92036b8",
+          "settings": {
+            "product_1": "thermolock-classic-24hr-hot-cold-steel-flask-1l",
+            "product_2": "inkitch-hot-cold-bottle-1000ml-2-in-1-sipper-wide-mouth-dual-cap-sports-water-bottle-vacuum-insulated-stainless-steel-flask-leakproof-travel-gym-office-bottle-black",
+            "product_3": "inkitch-stainless-steel-water-bottle-1000-ml-silver-leak-proof-single-walled-office-bottle-gym-home-kitchen-hiking-trekking-travel-bottle-set-of-1",
+            "product_4": "flauntsip-slim-steel-sipper-bottle-800ml",
+            "product_5": "thermolock-hydra-24hr-hot-cold-steel-flask-900ml",
+            "product_6": "thermolock-neo-24hr-hot-cold-steel-flask-750ml",
+            "desktop_width_percent": 100,
+            "slides_per_view": 3,
+            "slides_per_view_mobile": "1",
+            "slide_gap": 16,
+            "card_background": "#ffffff",
+            "border_radius": 8,
+            "content_padding": 16,
+            "text_alignment": "left",
+            "shadow_horizontal": 0,
+            "shadow_vertical": 8,
+            "shadow_blur": 20,
+            "shadow_opacity": 0.2,
+            "shimmer_speed": 2,
+            "shimmer_opacity": 0.6,
+            "nav_button_color": "#121212",
+            "nav_button_hover_color": "#000000",
+            "nav_icon_color": "#ffffff",
+            "title_size": 16,
+            "title_color": "#121212",
+            "price_size": 14,
+            "price_color": "#121212"
+          },
+          "blocks": {}
+        },
+        "ai_gen_block_7f0d7e5_itXRiQ": {
+          "type": "ai_gen_block_7f0d7e5",
+          "disabled": true,
+          "settings": {
+            "heading": "Trending Products on Social Media",
+            "text_alignment": "left",
+            "desktop_width_percent": 100,
+            "padding_top": 15,
+            "padding_bottom": 15,
+            "padding_horizontal": 20,
+            "heading_size": 32,
+            "font_weight": "600",
+            "letter_spacing": 0,
+            "background_color": "#ffffff",
+            "text_color": "#121212"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_82b57c8_MKiQNN",
+        "ai_gen_block_7f2cc22_6mqtpt",
+        "ai_gen_block_eaf3c45_3TN9X7",
+        "ai_gen_block_92036b8_6Cp8wU",
+        "ai_gen_block_7f0d7e5_itXRiQ"
+      ],
+      "settings": {}
+    },
     "177687342526c3aeca": {
       "type": "_blocks",
       "blocks": {
@@ -256,148 +393,11 @@
         "background_color": "#0c4168",
         "accent_color": "#21f010",
         "blob_color": "#21f010",
-        "padding_top": 60,
-        "padding_bottom": 60,
-        "padding_top_mobile": 30,
-        "padding_bottom_mobile": 30
+        "padding_top": 15,
+        "padding_bottom": 15,
+        "padding_top_mobile": 15,
+        "padding_bottom_mobile": 15
       }
-    },
-    "1776874214582f2fe1": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_82b57c8_MKiQNN": {
-          "type": "ai_gen_block_82b57c8",
-          "settings": {
-            "heading": "New & Popular",
-            "heading_size": 32,
-            "heading_color": "#121212",
-            "tab_1_label": "New Arrivals",
-            "collection_1": "new-arrivals",
-            "tab_2_label": "Best Sellers",
-            "collection_2": "best-seller",
-            "tab_3_label": "Combos",
-            "collection_3": "combo",
-            "products_per_tab": 5,
-            "tab_font_size": 16,
-            "tab_color": "#666666",
-            "tab_active_color": "#121212",
-            "tab_active_underline_color": "#121212",
-            "tab_border_color": "#e0e0e0",
-            "card_background": "#ffffff",
-            "card_border_color": "#e0e0e0",
-            "product_title_color": "#121212",
-            "product_price_color": "#121212",
-            "quick_add_bg_color": "#ff0000",
-            "quick_add_icon_color": "#ffffff",
-            "sold_out_bg_color": "#4a4a4a",
-            "sold_out_text_color": "#ffffff",
-            "max_width": 1400
-          },
-          "blocks": {}
-        },
-        "ai_gen_block_7f2cc22_6mqtpt": {
-          "type": "ai_gen_block_7f2cc22",
-          "disabled": true,
-          "settings": {
-            "background_color": "#9f0a0a",
-            "label": "BACK IN STOCK",
-            "label_size": 12,
-            "label_color": "#ffffff",
-            "heading": "Everyday Essentials, Extraordinary Living",
-            "heading_size": 48,
-            "heading_color": "#ffffff",
-            "description": "Discover our premium stainless steel bottles crafted to keep your drinks fresh for hours. Sleek design, durable build, and perfect for home, office, gym, and travel.",
-            "description_size": 16,
-            "description_color": "#ffffff",
-            "text_padding": 60,
-            "button_text": "SHOP NOW",
-            "button_link": "shopify://collections/stainless-steel-bottle",
-            "button_text_size": 20,
-            "button_bg_color": "#ffffff",
-            "button_text_color": "#ff0000",
-            "lifestyle_image": "shopify://shop_images/458bbdaf-bf0b-45a7-890b-a2a53de6bee0.png",
-            "product_image": "shopify://shop_images/ChatGPT_Image_May_9_2026_04_55_52_PM.png"
-          },
-          "blocks": {}
-        },
-        "ai_gen_block_eaf3c45_3TN9X7": {
-          "type": "ai_gen_block_eaf3c45",
-          "settings": {
-            "title_text": "Top Picks for You",
-            "subtitle_text": "Handpicked essentials, just for you.",
-            "font_size": 40,
-            "font_weight": "700",
-            "line_height": "1.2",
-            "letter_spacing": 0,
-            "text_transform": "none",
-            "text_alignment": "center",
-            "desktop_width_percent": 100,
-            "padding_top": 60,
-            "padding_bottom": 0,
-            "text_color": "#121212"
-          },
-          "blocks": {}
-        },
-        "ai_gen_block_92036b8_6Cp8wU": {
-          "type": "ai_gen_block_92036b8",
-          "settings": {
-            "product_1": "thermolock-classic-24hr-hot-cold-steel-flask-1l",
-            "product_2": "inkitch-hot-cold-bottle-1000ml-2-in-1-sipper-wide-mouth-dual-cap-sports-water-bottle-vacuum-insulated-stainless-steel-flask-leakproof-travel-gym-office-bottle-black",
-            "product_3": "inkitch-stainless-steel-water-bottle-1000-ml-silver-leak-proof-single-walled-office-bottle-gym-home-kitchen-hiking-trekking-travel-bottle-set-of-1",
-            "product_4": "flauntsip-slim-steel-sipper-bottle-800ml",
-            "product_5": "thermolock-hydra-24hr-hot-cold-steel-flask-900ml",
-            "product_6": "thermolock-neo-24hr-hot-cold-steel-flask-750ml",
-            "desktop_width_percent": 100,
-            "slides_per_view": 3,
-            "slides_per_view_mobile": "1",
-            "slide_gap": 16,
-            "card_background": "#ffffff",
-            "border_radius": 8,
-            "content_padding": 16,
-            "text_alignment": "left",
-            "shadow_horizontal": 0,
-            "shadow_vertical": 8,
-            "shadow_blur": 20,
-            "shadow_opacity": 0.2,
-            "shimmer_speed": 2,
-            "shimmer_opacity": 0.6,
-            "nav_button_color": "#121212",
-            "nav_button_hover_color": "#000000",
-            "nav_icon_color": "#ffffff",
-            "title_size": 16,
-            "title_color": "#121212",
-            "price_size": 14,
-            "price_color": "#121212"
-          },
-          "blocks": {}
-        },
-        "ai_gen_block_7f0d7e5_itXRiQ": {
-          "type": "ai_gen_block_7f0d7e5",
-          "disabled": true,
-          "settings": {
-            "heading": "Trending Products on Social Media",
-            "text_alignment": "left",
-            "desktop_width_percent": 100,
-            "padding_top": 60,
-            "padding_bottom": 60,
-            "padding_horizontal": 20,
-            "heading_size": 32,
-            "font_weight": "600",
-            "letter_spacing": 0,
-            "background_color": "#ffffff",
-            "text_color": "#121212"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_82b57c8_MKiQNN",
-        "ai_gen_block_7f2cc22_6mqtpt",
-        "ai_gen_block_eaf3c45_3TN9X7",
-        "ai_gen_block_92036b8_6Cp8wU",
-        "ai_gen_block_7f0d7e5_itXRiQ"
-      ],
-      "settings": {}
     },
     "trending_title_section": {
       "type": "_blocks",
@@ -414,8 +414,8 @@
             "text_transform": "none",
             "text_alignment": "center",
             "desktop_width_percent": 100,
-            "padding_top": 40,
-            "padding_bottom": 12,
+            "padding_top": 15,
+            "padding_bottom": 15,
             "text_color": "#121212"
           },
           "blocks": {}
@@ -451,10 +451,13 @@
           "disabled": true,
           "settings": {
             "heading": "",
+            "subheading": "W",
             "widget-identity": "wgt_default",
             "template-type": "template-b",
             "title-font-size": 40,
             "title-font-size-portrait": 24,
+            "subtitle-font-size": 18,
+            "subtitle-font-size-portrait": 14,
             "landscape-padding": 40,
             "top-bottom-padding": 20,
             "scroll-video-tile-size": 80,
@@ -471,214 +474,70 @@
         "include_margins": true
       }
     },
-    "center_carousel_AHm6fg": {
-      "type": "center-carousel",
+    "banner_products_Vfi4EJ": {
+      "type": "banner-products",
       "blocks": {
-        "slide_tBHiQG": {
-          "type": "slide",
+        "product_item_VkDfKk": {
+          "type": "product_item",
           "settings": {
-            "video": "https://cdn.shopify.com/videos/c/o/v/bd8153dde87440b1855d3bf69741a573.mp4",
-            "product_link": "https://www.amazon.in/dp/B0GFNFDP4M?th=1"
+            "product": "3-compartment-lunch-box-with-transparent-lid-4-side-locking-clips",
+            "custom_title": "",
+            "custom_price": "",
+            "custom_link": ""
           }
         },
-        "slide_DFcLtB": {
-          "type": "slide",
+        "product_item_VFVwbH": {
+          "type": "product_item",
           "settings": {
-            "video": "https://cdn.shopify.com/videos/c/o/v/4ae4d3fb610f44c6b5c916a9cde930f7.mp4",
-            "product_link": "shopify://collections/combo"
+            "product": "canista-isi-certified-see-through-steel-canister",
+            "custom_title": "",
+            "custom_price": "",
+            "custom_link": ""
           }
         },
-        "slide_Gyd7by": {
-          "type": "slide",
+        "product_item_gNAP3q": {
+          "type": "product_item",
           "settings": {
-            "video": "https://cdn.shopify.com/videos/c/o/v/1e87621e0fb54da8b0293163bbaf5740.mp4",
-            "product_link": "https://www.amazon.in/dp/B0FV9Z7NTX?th=1"
+            "product": "canista-isi-certified-see-through-steel-canister",
+            "custom_title": "",
+            "custom_price": "",
+            "custom_link": ""
           }
         },
-        "slide_U8azpC": {
-          "type": "slide",
+        "product_item_fRkp3U": {
+          "type": "product_item",
           "settings": {
-            "video": "https://cdn.shopify.com/videos/c/o/v/d959c5d5079f4e59919d3392dd90ba3b.mp4",
-            "product_link": "https://www.amazon.in/dp/B0FV9Z7NTX?th=1"
-          }
-        },
-        "slide_LNU43E": {
-          "type": "slide",
-          "settings": {
-            "video": "https://cdn.shopify.com/videos/c/o/v/628bdd0191a44c0380e63021018a179a.mp4",
-            "product_link": "shopify://collections/combo"
+            "product": "stainless-steel-grater-slicer-multi-purpose-kitchen-shredder-small",
+            "custom_title": "",
+            "custom_price": "",
+            "custom_link": ""
           }
         }
       },
       "block_order": [
-        "slide_tBHiQG",
-        "slide_DFcLtB",
-        "slide_Gyd7by",
-        "slide_U8azpC",
-        "slide_LNU43E"
+        "product_item_VkDfKk",
+        "product_item_VFVwbH",
+        "product_item_gNAP3q",
+        "product_item_fRkp3U"
       ],
       "disabled": true,
-      "name": "Center Carousel",
-      "settings": {}
-    },
-    "178289953232b64777": {
-      "type": "apps",
-      "blocks": {
-        "reelfy_videos_reelfy_section_t8UCJE": {
-          "type": "shopify://apps/reelfy-videos/blocks/reelfy-section/4022ffb0-05c3-4ef3-a409-6df51f4b1b3f",
-          "settings": {
-            "title": "Trending Right Now",
-            "subtitle": "The essentials everyone's talking about.",
-            "heading_size": "1",
-            "heading_align": "center",
-            "heading_color": "#070606",
-            "desc_style": "subtitle",
-            "desc_color": "",
-            "custom_class": "",
-            "background_color": "",
-            "padding_top": 36,
-            "padding_bottom": 36,
-            "padding_left_right": 0
-          }
-        }
-      },
-      "block_order": [
-        "reelfy_videos_reelfy_section_t8UCJE"
-      ],
-      "disabled": true,
+      "name": "Banner with Products",
       "settings": {
-        "include_margins": true
+        "full_width": false,
+        "desktop_min_height": 600,
+        "grid_gap": 8,
+        "corner_radius": 4,
+        "background_color": "rgba(0,0,0,0)",
+        "banner_image": "shopify://shop_images/ChatGPTImageSep29_2026_05_26_31PM.png",
+        "banner_link": "",
+        "overlay_opacity": 40,
+        "description": "",
+        "heading": "NEW ARRIVALS",
+        "heading_color": "#ffffff",
+        "text_color": "#ffffff",
+        "padding_top": 15,
+        "padding_bottom": 15
       }
-    },
-    "17768748541cfee548": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_a9e212e_yXiwDi": {
-          "type": "ai_gen_block_a9e212e",
-          "settings": {
-            "banner_image": "shopify://shop_images/ChatGPT_Image_May_22_2026_05_09_46_PM.png",
-            "desktop_height": 800,
-            "mobile_height": 350,
-            "show_overlay": true,
-            "overlay_color": "#000000",
-            "overlay_opacity": 30,
-            "heading": "",
-            "subheading": "",
-            "text_alignment": "center",
-            "content_max_width": 700,
-            "heading_size": 48,
-            "heading_color": "#ffffff",
-            "subheading_size": 18,
-            "subheading_color": "#ffffff",
-            "text_spacing": 16
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_a9e212e_yXiwDi"
-      ],
-      "disabled": true,
-      "settings": {}
-    },
-    "17768757305788ece8": {
-      "type": "_blocks",
-      "settings": {}
-    },
-    "17769567983c5c5127": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_22e1668_4F6h88": {
-          "type": "ai_gen_block_22e1668",
-          "settings": {
-            "brand_username": "houseofnamah",
-            "show_caption_1": true,
-            "caption_1": "to the person who forces me",
-            "show_caption_2": true,
-            "caption_2": "",
-            "show_caption_3": true,
-            "caption_3": "",
-            "show_caption_4": true,
-            "caption_4": "",
-            "show_caption_5": true,
-            "caption_5": "",
-            "show_caption_6": true,
-            "caption_6": ""
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_22e1668_4F6h88"
-      ],
-      "settings": {}
-    },
-    "17768839772f913238": {
-      "type": "_blocks",
-      "settings": {}
-    },
-    "1776876887e6e42cc3": {
-      "type": "_blocks",
-      "settings": {}
-    },
-    "1776876022a0f63424": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_3f5efb4_YzkaAE": {
-          "type": "ai_gen_block_3f5efb4",
-          "settings": {
-            "heading": "Why inKitch",
-            "heading_font": "assistant_n4",
-            "heading_size": 36,
-            "heading_weight": 600,
-            "heading_letter_spacing": 0,
-            "heading_margin": 20,
-            "heading_color": "#000000",
-            "description": "<p>We care about the things you use every day. That's why we focus on better materials, honest design, and quality that lasts — and if something isn't right, we make it right.</p>",
-            "body_font": "assistant_n4",
-            "description_size": 15,
-            "description_max_width": 600,
-            "description_color": "#000000",
-            "feature_1_icon": "experience",
-            "feature_1_title": "25+ Years of Heritage",
-            "feature_2_icon": "certificate",
-            "feature_2_title": "Certified Quality",
-            "feature_3_icon": "bestseller",
-            "feature_3_title": "Marketplace Bestseller",
-            "feature_4_icon": "customers",
-            "feature_4_title": "Customer-First Promise",
-            "feature_5_icon": "range",
-            "feature_5_title": "",
-            "feature_6_icon": "bestseller",
-            "feature_6_title": "",
-            "icon_size": 50,
-            "icon_stroke_width": 1.5,
-            "icon_spacing": 15,
-            "icon_color": "#ff0000",
-            "feature_title_size": 13,
-            "feature_title_weight": 500,
-            "feature_title_color": "#000000",
-            "container_width": 900,
-            "header_spacing": 40,
-            "features_spacing": 50,
-            "grid_gap": 40,
-            "grid_column_gap": 30,
-            "feature_padding": 10,
-            "background_color": "#ffffff",
-            "section_padding_top": 60,
-            "section_padding_bottom": 60
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_3f5efb4_YzkaAE"
-      ],
-      "settings": {}
-    },
-    "1777046661b47992d7": {
-      "type": "_blocks",
-      "settings": {}
     },
     "featured_blog_MgEUfF": {
       "type": "featured-blog",
@@ -694,16 +553,18 @@
         "show_date": true,
         "show_author": true,
         "color_scheme": "scheme-2",
-        "padding_top": 60,
-        "padding_bottom": 60
+        "padding_top": 15,
+        "padding_bottom": 15
       }
     },
     "17804708302c7f8b07": {
       "type": "_blocks",
+      "disabled": true,
       "settings": {}
     },
     "1779278418b3f8f25d": {
       "type": "_blocks",
+      "disabled": true,
       "settings": {}
     },
     "1779279862fa4605f2": {
@@ -847,20 +708,12 @@
   "order": [
     "178281114959f16150",
     "image_banner_NUQwep",
+    "1776874214582f2fe1",
     "177687342526c3aeca",
     "look_book_wGFaKU",
-    "1776874214582f2fe1",
     "trending_title_section",
     "1783318539fb3211c9",
-    "center_carousel_AHm6fg",
-    "178289953232b64777",
-    "17768748541cfee548",
-    "17768757305788ece8",
-    "17769567983c5c5127",
-    "17768839772f913238",
-    "1776876887e6e42cc3",
-    "1776876022a0f63424",
-    "1777046661b47992d7",
+    "banner_products_Vfi4EJ",
     "featured_blog_MgEUfF",
     "17804708302c7f8b07",
     "1779278418b3f8f25d",

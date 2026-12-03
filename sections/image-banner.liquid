@@ -109,259 +109,262 @@
 {% endschema %}
 
 <style>
-.custom-responsive-banner-slider {
-  position: relative;
-  width: 100% !important;
-  overflow: hidden;
-  display: block;
-}
+  .custom-responsive-banner-slider {
+    position: relative;
+    width: 100% !important;
+    overflow: hidden;
+    display: block;
 
-.banner-slider__slides {
-  display: flex;
-  width: 100% !important;
-  position: relative;
-}
-
-.banner-slider__slide {
-  flex: 0 0 100%;
-  width: 100% !important;
-  position: relative;
-  display: none;
-  transition: opacity 0.5s ease-in-out;
-}
-
-.banner-slider__slide.active {
-  display: block;
-  opacity: 1;
-}
-
-.banner-slider__link-wrapper {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.banner-slider__image {
-  width: 100% !important;
-  display: block !important;
-}
-
-.desktop-banner {
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.mobile-banner {
-  display: none;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-/* Height Customizations based on data-height-mode */
-
-/* Adapt to Image (Ratio based) */
-.custom-responsive-banner-slider[data-height-mode="adapt"] {
-  height: auto !important;
-}
-.custom-responsive-banner-slider[data-height-mode="adapt"] .banner-slider__slides {
-  height: auto !important;
-}
-.custom-responsive-banner-slider[data-height-mode="adapt"] .banner-slider__slide {
-  height: auto !important;
-  aspect-ratio: var(--desktop-aspect-ratio) !important;
-}
-.custom-responsive-banner-slider[data-height-mode="adapt"] .banner-slider__link-wrapper {
-  height: auto !important;
-}
-.custom-responsive-banner-slider[data-height-mode="adapt"] .desktop-banner,
-.custom-responsive-banner-slider[data-height-mode="adapt"] .mobile-banner {
-  height: auto !important;
-}
-.custom-responsive-banner-slider[data-height-mode="adapt"] .banner-slider__image {
-  height: auto !important;
-  object-fit: contain !important;
-}
-
-/* Small */
-.custom-responsive-banner-slider[data-height-mode="small"] .banner-slider__slide {
-  height: 350px !important;
-}
-/* Medium */
-.custom-responsive-banner-slider[data-height-mode="medium"] .banner-slider__slide {
-  height: 580px !important;
-}
- .custom-responsive-banner-slider[data-height-mode="medium"] .banner-slider__image{
-object-fit: fill !important;
-}
-/* Large */
-.custom-responsive-banner-slider[data-height-mode="large"] .banner-slider__slide {
-  height: 650px !important;
-}
-/* Full Screen */
-.custom-responsive-banner-slider[data-height-mode="fullscreen"] .banner-slider__slide {
-  height: calc(100vh - 80px) !important;
-}
-
-.custom-responsive-banner-slider[data-height-mode="small"] .banner-slider__image,
-.custom-responsive-banner-slider[data-height-mode="medium"] .banner-slider__image,
-.custom-responsive-banner-slider[data-height-mode="large"] .banner-slider__image,
-.custom-responsive-banner-slider[data-height-mode="fullscreen"] .banner-slider__image {
-  height: 100% !important;
-  object-fit: inherit !important;
-}
-
-.banner-content {
-  position: absolute;
-  top: 50%;
-  left: 8%;
-  transform: translateY(-50%);
-  z-index: 5;
-  color: #ffffff;
-  pointer-events: none;
-}
-
-.banner-content h2 {
-  font-size: 48px;
-  margin: 0 0 20px;
-  line-height: 1.2;
-  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-}
-
-.banner-button {
-  display: inline-block;
-  padding: 12px 28px;
-  background: #000000;
-  color: #ffffff;
-  text-decoration: none;
-  border-radius: 6px;
-  pointer-events: auto;
-  transition: background 0.3s ease, transform 0.2s ease;
-}
-
-.banner-button:hover {
-  background: #333333;
-  transform: translateY(-2px);
-}
-
-.banner-slider__arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.4);
-  color: #ffffff;
-  border: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  cursor: pointer;
-  z-index: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  transition: background 0.3s ease, transform 0.2s ease;
-  user-select: none;
-}
-
-.banner-slider__arrow:hover {
-  background: rgba(0, 0, 0, 0.7);
-  transform: translateY(-50%) scale(1.05);
-}
-
-.banner-slider__arrow--prev {
-  left: 20px;
-}
-
-.banner-slider__arrow--next {
-  right: 20px;
-}
-
-.banner-slider__dots {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 10px;
-  z-index: 0;
-}
-
-.banner-slider__dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition: background 0.3s ease, transform 0.2s ease;
-}
-
-.banner-slider__dot.active {
-  background: #ffffff;
-  transform: scale(1.15);
-}
-
-@media screen and (max-width: 749px) {
-  .desktop-banner {
-    display: none !important;
+    margin-top: 0;
+    margin-bottom: 0;
   }
 
-  .mobile-banner {
+  .banner-slider__slides {
+    display: flex;
+    width: 100% !important;
+    position: relative;
+  }
+
+  .banner-slider__slide {
+    flex: 0 0 100%;
+    width: 100% !important;
+    position: relative;
+    display: none;
+    transition: opacity 0.5s ease-in-out;
+  }
+
+  .banner-slider__slide.active {
+    display: block;
+    opacity: 1;
+  }
+
+  .banner-slider__link-wrapper {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .banner-slider__image {
+    width: 100% !important;
     display: block !important;
   }
 
-  /* Mobile Aspect Ratio for Adapt to Image */
-  .custom-responsive-banner-slider[data-height-mode="adapt"] .banner-slider__slide {
-    aspect-ratio: var(--mobile-aspect-ratio) !important;
+  .desktop-banner {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
   }
 
-  /* Mobile heights for fixed modes */
-  .custom-responsive-banner-slider[data-height-mode="small"] .banner-slider__slide {
-    height: 250px !important;
+  .mobile-banner {
+    display: none;
+    width: 100% !important;
+    height: 100% !important;
   }
-  .custom-responsive-banner-slider[data-height-mode="medium"] .banner-slider__slide {
+
+  /* Height Customizations based on data-height-mode */
+
+  /* Adapt to Image (Ratio based) */
+  .custom-responsive-banner-slider[data-height-mode='adapt'] {
+    height: auto !important;
+  }
+  .custom-responsive-banner-slider[data-height-mode='adapt'] .banner-slider__slides {
+    height: auto !important;
+  }
+  .custom-responsive-banner-slider[data-height-mode='adapt'] .banner-slider__slide {
+    height: auto !important;
+    aspect-ratio: var(--desktop-aspect-ratio) !important;
+  }
+  .custom-responsive-banner-slider[data-height-mode='adapt'] .banner-slider__link-wrapper {
+    height: auto !important;
+  }
+  .custom-responsive-banner-slider[data-height-mode='adapt'] .desktop-banner,
+  .custom-responsive-banner-slider[data-height-mode='adapt'] .mobile-banner {
+    height: auto !important;
+  }
+  .custom-responsive-banner-slider[data-height-mode='adapt'] .banner-slider__image {
+    height: auto !important;
+    object-fit: contain !important;
+  }
+
+  /* Small */
+  .custom-responsive-banner-slider[data-height-mode='small'] .banner-slider__slide {
     height: 350px !important;
   }
-  .custom-responsive-banner-slider[data-height-mode="large"] .banner-slider__slide {
-    height: 450px !important;
+  /* Medium */
+  .custom-responsive-banner-slider[data-height-mode='medium'] .banner-slider__slide {
+    height: 580px !important;
   }
-  .custom-responsive-banner-slider[data-height-mode="fullscreen"] .banner-slider__slide {
-    height: calc(100vh - 60px) !important;
+  .custom-responsive-banner-slider[data-height-mode='medium'] .banner-slider__image {
+    object-fit: fill !important;
+  }
+  /* Large */
+  .custom-responsive-banner-slider[data-height-mode='large'] .banner-slider__slide {
+    height: 650px !important;
+  }
+  /* Full Screen */
+  .custom-responsive-banner-slider[data-height-mode='fullscreen'] .banner-slider__slide {
+    height: calc(100vh - 80px) !important;
+  }
+
+  .custom-responsive-banner-slider[data-height-mode='small'] .banner-slider__image,
+  .custom-responsive-banner-slider[data-height-mode='medium'] .banner-slider__image,
+  .custom-responsive-banner-slider[data-height-mode='large'] .banner-slider__image,
+  .custom-responsive-banner-slider[data-height-mode='fullscreen'] .banner-slider__image {
+    height: 100% !important;
+    object-fit: inherit !important;
   }
 
   .banner-content {
-    left: 5%;
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    transform: translateY(-50%);
+    z-index: 5;
+    color: #ffffff;
+    pointer-events: none;
   }
 
   .banner-content h2 {
-    font-size: 28px;
+    font-size: 48px;
+    margin: 0 0 20px;
+    line-height: 1.2;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   }
-  
+
+  .banner-button {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    pointer-events: auto;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .banner-button:hover {
+    background: #333333;
+    transform: translateY(-2px);
+  }
+
   .banner-slider__arrow {
-    width: 36px;
-    height: 36px;
-    font-size: 16px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: background 0.3s ease, transform 0.2s ease;
+    user-select: none;
   }
-  
+
+  .banner-slider__arrow:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: translateY(-50%) scale(1.05);
+  }
+
   .banner-slider__arrow--prev {
-    left: 10px;
+    left: 20px;
   }
 
   .banner-slider__arrow--next {
-    right: 10px;
+    right: 20px;
   }
-  
+
   .banner-slider__dots {
-    bottom: 12px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 0;
   }
-}
+
+  .banner-slider__dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  .banner-slider__dot.active {
+    background: #ffffff;
+    transform: scale(1.15);
+  }
+
+  @media screen and (max-width: 749px) {
+    .desktop-banner {
+      display: none !important;
+    }
+
+    .mobile-banner {
+      display: block !important;
+    }
+
+    /* Mobile Aspect Ratio for Adapt to Image */
+    .custom-responsive-banner-slider[data-height-mode='adapt'] .banner-slider__slide {
+      aspect-ratio: var(--mobile-aspect-ratio) !important;
+    }
+
+    /* Mobile heights for fixed modes */
+    .custom-responsive-banner-slider[data-height-mode='small'] .banner-slider__slide {
+      height: 250px !important;
+    }
+    .custom-responsive-banner-slider[data-height-mode='medium'] .banner-slider__slide {
+      height: 350px !important;
+    }
+    .custom-responsive-banner-slider[data-height-mode='large'] .banner-slider__slide {
+      height: 450px !important;
+    }
+    .custom-responsive-banner-slider[data-height-mode='fullscreen'] .banner-slider__slide {
+      height: calc(100vh - 60px) !important;
+    }
+
+    .banner-content {
+      left: 5%;
+    }
+
+    .banner-content h2 {
+      font-size: 28px;
+    }
+
+    .banner-slider__arrow {
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+    }
+
+    .banner-slider__arrow--prev {
+      left: 10px;
+    }
+
+    .banner-slider__arrow--next {
+      right: 10px;
+    }
+
+    .banner-slider__dots {
+      bottom: 12px;
+    }
+  }
 </style>
 
-{%- assign first_slide = section.blocks | where: "type", "slide" | first -%}
+{%- assign first_slide = section.blocks | where: 'type', 'slide' | first -%}
 {%- if first_slide and first_slide.settings.desktop_image != blank -%}
   {%- assign desktop_aspect_ratio = first_slide.settings.desktop_image.aspect_ratio -%}
 {%- else -%}
@@ -375,7 +378,14 @@ object-fit: fill !important;
   {%- assign mobile_aspect_ratio = 1.0 -%}
 {%- endif -%}
 
-<banner-slider class="custom-responsive-banner-slider" id="BannerSlider-{{ section.id }}" data-autoplay="{{ section.settings.autoplay }}" data-speed="{{ section.settings.autoplay_speed | times: 1000 }}" data-height-mode="{{ section.settings.banner_height }}" style="--desktop-aspect-ratio: {{ desktop_aspect_ratio }}; --mobile-aspect-ratio: {{ mobile_aspect_ratio }};">
+<banner-slider
+  class="custom-responsive-banner-slider"
+  id="BannerSlider-{{ section.id }}"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+  data-height-mode="{{ section.settings.banner_height }}"
+  style="--desktop-aspect-ratio: {{ desktop_aspect_ratio }}; --mobile-aspect-ratio: {{ mobile_aspect_ratio }};"
+>
   <div class="banner-slider__slides">
     {%- for block in section.blocks -%}
       {%- if block.type == 'slide' -%}
@@ -383,27 +393,51 @@ object-fit: fill !important;
           {%- if block.settings.button_link != blank -%}
             <a href="{{ block.settings.button_link }}" class="banner-slider__link-wrapper">
           {%- endif -%}
-          
+
           {%- if block.settings.desktop_image != blank -%}
-            {%- assign desktop_alt = block.settings.desktop_image.alt | default: block.settings.heading | default: 'Desktop Banner' | escape -%}
+            {%- assign desktop_alt = block.settings.desktop_image.alt
+              | default: block.settings.heading
+              | default: 'Desktop Banner'
+              | escape
+            -%}
             <div class="desktop-banner">
-              {{ block.settings.desktop_image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: '100vw', alt: desktop_alt, class: 'banner-slider__image' }}
+              {{
+                block.settings.desktop_image
+                | image_url: width: 2400
+                | image_tag: loading: 'lazy', sizes: '100vw', alt: desktop_alt, class: 'banner-slider__image'
+              }}
             </div>
           {%- else -%}
             <div class="desktop-banner">
               {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg banner-slider__image' }}
             </div>
           {%- endif -%}
-          
+
           {%- if block.settings.mobile_image != blank -%}
-            {%- assign mobile_alt = block.settings.mobile_image.alt | default: block.settings.heading | default: 'Mobile Banner' | escape -%}
+            {%- assign mobile_alt = block.settings.mobile_image.alt
+              | default: block.settings.heading
+              | default: 'Mobile Banner'
+              | escape
+            -%}
             <div class="mobile-banner">
-              {{ block.settings.mobile_image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '100vw', alt: mobile_alt, class: 'banner-slider__image' }}
+              {{
+                block.settings.mobile_image
+                | image_url: width: 1200
+                | image_tag: loading: 'lazy', sizes: '100vw', alt: mobile_alt, class: 'banner-slider__image'
+              }}
             </div>
           {%- elsif block.settings.desktop_image != blank -%}
-            {%- assign mobile_fallback_alt = block.settings.desktop_image.alt | default: block.settings.heading | default: 'Mobile Banner (Fallback)' | escape -%}
+            {%- assign mobile_fallback_alt = block.settings.desktop_image.alt
+              | default: block.settings.heading
+              | default: 'Mobile Banner (Fallback)'
+              | escape
+            -%}
             <div class="mobile-banner">
-              {{ block.settings.desktop_image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '100vw', alt: mobile_fallback_alt, class: 'banner-slider__image' }}
+              {{
+                block.settings.desktop_image
+                | image_url: width: 1200
+                | image_tag: loading: 'lazy', sizes: '100vw', alt: mobile_fallback_alt, class: 'banner-slider__image'
+              }}
             </div>
           {%- else -%}
             <div class="mobile-banner">
@@ -414,7 +448,7 @@ object-fit: fill !important;
           {%- if block.settings.button_link != blank -%}
             </a>
           {%- endif -%}
-          
+
           {%- if block.settings.heading != blank or block.settings.button_label != blank -%}
             <div class="banner-content">
               {%- if block.settings.heading != blank -%}
@@ -431,13 +465,18 @@ object-fit: fill !important;
       {%- endif -%}
     {%- endfor -%}
   </div>
-  
+
   {%- if section.blocks.size > 1 -%}
     {%- if section.settings.show_dots -%}
       <div class="banner-slider__dots">
         {%- for block in section.blocks -%}
           {%- if block.type == 'slide' -%}
-            <button type="button" class="banner-slider__dot {% if forloop.first %} active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="Go to slide {{ forloop.index }}"></button>
+            <button
+              type="button"
+              class="banner-slider__dot {% if forloop.first %} active{% endif %}"
+              data-index="{{ forloop.index0 }}"
+              aria-label="Go to slide {{ forloop.index }}"
+            ></button>
           {%- endif -%}
         {%- endfor -%}
       </div>
@@ -446,7 +485,7 @@ object-fit: fill !important;
 </banner-slider>
 
 <script>
-  (function() {
+  (function () {
     class BannerSlider extends HTMLElement {
       constructor() {
         super();
@@ -454,7 +493,7 @@ object-fit: fill !important;
         this.dots = this.querySelectorAll('.banner-slider__dot');
         this.prevBtn = this.querySelector('.banner-slider__arrow--prev');
         this.nextBtn = this.querySelector('.banner-slider__arrow--next');
-        
+
         this.currentIndex = 0;
         this.autoplay = this.getAttribute('data-autoplay') === 'true';
         this.speed = parseInt(this.getAttribute('data-speed')) || 5000;
@@ -468,16 +507,18 @@ object-fit: fill !important;
       }
 
       init() {
-        if (this.prevBtn) this.prevBtn.addEventListener('click', () => {
-          this.prevSlide();
-          this.startAutoplay(); // Reset autoplay timer on manual click
-        });
-        if (this.nextBtn) this.nextBtn.addEventListener('click', () => {
-          this.nextSlide();
-          this.startAutoplay(); // Reset autoplay timer on manual click
-        });
-        
-        this.dots.forEach(dot => {
+        if (this.prevBtn)
+          this.prevBtn.addEventListener('click', () => {
+            this.prevSlide();
+            this.startAutoplay(); // Reset autoplay timer on manual click
+          });
+        if (this.nextBtn)
+          this.nextBtn.addEventListener('click', () => {
+            this.nextSlide();
+            this.startAutoplay(); // Reset autoplay timer on manual click
+          });
+
+        this.dots.forEach((dot) => {
           dot.addEventListener('click', (e) => {
             const index = parseInt(e.target.getAttribute('data-index'));
             this.goToSlide(index);
@@ -486,14 +527,22 @@ object-fit: fill !important;
         });
 
         // Swipe support
-        this.addEventListener('touchstart', (e) => {
-          this.touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
+        this.addEventListener(
+          'touchstart',
+          (e) => {
+            this.touchStartX = e.changedTouches[0].screenX;
+          },
+          { passive: true }
+        );
 
-        this.addEventListener('touchend', (e) => {
-          this.touchEndX = e.changedTouches[0].screenX;
-          this.handleSwipe();
-        }, { passive: true });
+        this.addEventListener(
+          'touchend',
+          (e) => {
+            this.touchEndX = e.changedTouches[0].screenX;
+            this.handleSwipe();
+          },
+          { passive: true }
+        );
 
         this.startAutoplay();
 
@@ -516,9 +565,9 @@ object-fit: fill !important;
       goToSlide(index) {
         this.slides[this.currentIndex].classList.remove('active');
         if (this.dots.length > 0) this.dots[this.currentIndex].classList.remove('active');
-        
+
         this.currentIndex = (index + this.slides.length) % this.slides.length;
-        
+
         this.slides[this.currentIndex].classList.add('active');
         if (this.dots.length > 0) this.dots[this.currentIndex].classList.add('active');
       }

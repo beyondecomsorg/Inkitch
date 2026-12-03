@@ -21,17 +21,25 @@
             "link": ""
           }
         },
-        "announcement_Ct6bnf": {
+        "announcement_Fp6Ac6": {
           "type": "announcement",
           "settings": {
-            "text": "Get 10% off your first order – code WELCOME10",
+            "text": "EXTRA 5% OFF UNLOCKED - CODE: EXTRA5",
+            "link": ""
+          }
+        },
+        "announcement_aCcKG7": {
+          "type": "announcement",
+          "settings": {
+            "text": "EXTRA 10% OFF UNLOCKED - CODE: EXTRA10",
             "link": ""
           }
         }
       },
       "block_order": [
         "announcement_DCqyRd",
-        "announcement_Ct6bnf"
+        "announcement_Fp6Ac6",
+        "announcement_aCcKG7"
       ],
       "settings": {
         "auto_rotate": true,
@@ -51,7 +59,11 @@
       "settings": {
         "logo_position": "top-center",
         "mobile_logo_position": "center",
-        "menu": "main-menu",
+        "menu": "suggested-website-navigation-mega-menu",
+        "show_hamburger_sale_badge": true,
+        "hamburger_sale_badge_text": "Sale",
+        "hamburger_sale_badge_bg": "#d2332d",
+        "hamburger_sale_badge_color": "#ffffff",
         "menu_type_desktop": "dropdown",
         "sticky_header_type": "always",
         "show_line_separator": false,

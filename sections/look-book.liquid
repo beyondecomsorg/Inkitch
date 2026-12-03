@@ -276,7 +276,7 @@
 }
 
 .shopify-section.wau-section-wrapper{
-  margin-top: 60px
+  margin-top: 0px
 }
 
 /* --- Shell --- */
@@ -287,9 +287,11 @@
   left: 50% !important;
   margin-left: -50vw !important;
   margin-right: -50vw !important;
-  min-height: 500px !important;
-  padding-top: var(--wau-pt) !important;
-  padding-bottom: calc(var(--wau-pb) + 0px) !important; /* Increased bottom buffer to contain rotated elements */
+  min-height: auto !important;
+  padding-top: 15px !important;
+  padding-bottom: 15px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
   background: var(--wau-bg) !important;
   display: block !important;
   opacity: 1 !important;
@@ -306,7 +308,16 @@
   .wau-section-wrapper .wau-section {
     min-height: auto !important;
     overflow: visible !important; /* Keep fanned elements visible on mobile */
-    padding-bottom: calc(var(--wau-pb) + 70px) !important; /* Mobile bottom buffer */
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+  }
+}
+
+@media (max-width: 749px) {
+  #wau-{{ section.id }}.wau-section,
+  .wau-section-wrapper .wau-section {
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
   }
 }
 
@@ -340,10 +351,10 @@
   padding: 0 var(--global-container-side-padding-desktop, 40px) 0 !important;
   display: grid !important;
   grid-template-columns: 1fr 1fr !important;
-  gap: 80px !important; /* Increased gap between text column and image stack */
+  gap: 56px !important;
   align-items: center !important;
   justify-content: center !important;
-  min-height: 500px !important;
+  min-height: auto !important;
   width: 100% !important;
   box-sizing: border-box !important;
 }
@@ -352,7 +363,7 @@
   #wau-{{ section.id }} .wau-inner {
     grid-template-columns: 1fr !important;
     padding: 0 var(--global-container-side-padding-mobile, 20px) 0 !important;
-    gap: 40px !important;
+    gap: 28px !important;
     min-height: auto !important;
   }
 }
@@ -441,7 +452,7 @@
   background: var(--wau-button-bg) !important;
   color: var(--wau-button-text) !important;
   padding: 12px 28px !important;
-  margin-top: 24px !important; /* Add spacing below the marginless body text */
+  margin-top: 20px !important; /* Add spacing below the marginless body text */
   border: none !important;
   border-radius: 10px !important;
   height: auto !important;
@@ -477,9 +488,15 @@
 #wau-{{ section.id }} .wau-stats {
   display: flex !important;
   flex-direction: column !important;
-  gap: 16px !important;
-  margin-top: 48px !important;
+  gap: 14px !important;
+  margin-top: 28px !important;
   width: 100% !important;
+}
+
+@media (max-width: 749px) {
+  #wau-{{ section.id }} .wau-stats {
+    margin-top: 20px !important;
+  }
 }
 
 #wau-{{ section.id }} .wau-stats-row {
@@ -1529,8 +1546,8 @@
       "id": "padding_top",
       "label": "Section top padding — desktop (px)",
       "min": 0,
-      "max": 120,
-      "step": 4,
+      "max": 100,
+      "step": 1,
       "default": 60
     },
     {
@@ -1538,8 +1555,8 @@
       "id": "padding_bottom",
       "label": "Section bottom padding — desktop (px)",
       "min": 0,
-      "max": 120,
-      "step": 4,
+      "max": 100,
+      "step": 1,
       "default": 60
     },
     {
@@ -1548,7 +1565,7 @@
       "label": "Section top padding — mobile (px)",
       "min": 0,
       "max": 100,
-      "step": 2,
+      "step": 1,
       "default": 30
     },
     {
@@ -1557,7 +1574,7 @@
       "label": "Section bottom padding — mobile (px)",
       "min": 0,
       "max": 100,
-      "step": 2,
+      "step": 1,
       "default": 30
     }
 

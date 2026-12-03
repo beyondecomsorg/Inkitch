@@ -1,0 +1,284 @@
+{%- comment -%}
+  Renders the "You may also like" upsell recommendations inside the Cart Drawer.
+  Uses settings.cart_drawer_collection (with fallback to best-sellers / all),
+  excluding products already in the cart.
+{%- endcomment -%}
+
+{%- liquid
+  assign cart_product_ids = cart.items | map: 'product_id'
+  assign upsell_collection = settings.cart_drawer_collection
+
+  if upsell_collection == blank or upsell_collection.products_count == 0
+    assign upsell_collection = collections['best-sellers']
+  endif
+  if upsell_collection == blank or upsell_collection.products_count == 0
+    assign upsell_collection = collections['best-seller']
+  endif
+  if upsell_collection == blank or upsell_collection.products_count == 0
+    assign upsell_collection = collections['all']
+  endif
+
+  assign shown_count = 0
+  assign max_recommendations = 6
+-%}
+
+{%- capture upsell_cards_html -%}
+  {%- if upsell_collection != blank -%}
+    {%- for rec_product in upsell_collection.products limit: 24 -%}
+      {%- if shown_count >= max_recommendations -%}
+        {%- break -%}
+      {%- endif -%}
+      {%- unless cart_product_ids contains rec_product.id -%}
+        {%- assign rec_variant = rec_product.selected_or_first_available_variant -%}
+        {%- if rec_product.available and rec_variant != blank -%}
+          {%- assign shown_count = shown_count | plus: 1 -%}
+          {%- liquid
+            assign rec_compare = rec_variant.compare_at_price
+            assign rec_price = rec_variant.price
+            assign rec_on_sale = false
+            if rec_compare > rec_price
+              assign rec_on_sale = true
+              assign rec_discount = rec_compare | minus: rec_price | times: 100.0 | divided_by: rec_compare | round
+            endif
+
+            assign money_rec_price = rec_price | money | replace: 'Rs.', '₹' | replace: 'Rs', '₹' | replace: ' ', '' | remove: '.00'
+            assign money_rec_compare = rec_compare | money | replace: 'Rs.', '₹' | replace: 'Rs', '₹' | replace: ' ', '' | remove: '.00'
+          -%}
+          <div class="cart-upsell__card">
+            <a href="{{ rec_product.url }}" class="cart-upsell__media" tabindex="-1" aria-hidden="true">
+              {%- if rec_product.featured_image != blank -%}
+                <img
+                  src="{{ rec_product.featured_image | image_url: width: 160 }}"
+                  alt="{{ rec_product.featured_image.alt | default: rec_product.title | escape }}"
+                  loading="lazy"
+                  width="64"
+                  height="64"
+                  class="cart-upsell__img"
+                >
+              {%- endif -%}
+            </a>
+
+            <div class="cart-upsell__info">
+              <a href="{{ rec_product.url }}" class="cart-upsell__name">
+                {{ rec_product.title | escape }}
+              </a>
+
+              <div class="cart-upsell__price-row">
+                <span class="cart-upsell__price">{{ money_rec_price }}</span>
+                {%- if rec_on_sale -%}
+                  <span class="cart-upsell__compare">{{ money_rec_compare }}</span>
+                  {%- if rec_discount > 0 -%}
+                    <span class="cart-upsell__badge">{{ rec_discount }}% OFF</span>
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+
+              <button
+                type="button"
+                class="cart-upsell__add-btn"
+                data-variant-id="{{ rec_variant.id }}"
+                aria-label="Add {{ rec_product.title | escape }} to cart"
+              >
+                + Add
+              </button>
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- assign upsell_cards_trimmed = upsell_cards_html | strip -%}
+{%- if upsell_cards_trimmed != blank -%}
+  <style>
+    .cart-upsell {
+      margin-top: 1.4rem;
+      padding-top: 1.4rem;
+      padding-bottom: 1.2rem;
+      border-top: 1px solid rgba(var(--color-foreground), 0.08);
+      font-family: var(--font-body-family);
+    }
+
+    .cart-upsell__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.0rem;
+    }
+
+    .cart-upsell__title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #111111;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+
+    .cart-upsell__list {
+      display: flex;
+      gap: 1.0rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.6rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+    }
+
+    .cart-upsell__list::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .cart-upsell__list::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 9999px;
+    }
+
+    @media screen and (max-width: 749px) {
+      .cart-upsell__list::-webkit-scrollbar {
+        display: none;
+        height: 0;
+      }
+      .cart-upsell__list {
+        scrollbar-width: none;
+      }
+    }
+
+    .cart-upsell__card {
+      flex: 0 0 250px;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.0rem;
+      padding: 1.0rem;
+      background-color: #ffffff;
+      border: 1px solid rgba(var(--color-foreground), 0.1);
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      box-sizing: border-box;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cart-upsell__card:hover {
+      border-color: rgba(227, 6, 19, 0.28);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .cart-upsell__media {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(var(--color-foreground), 0.06);
+      background-color: rgba(var(--color-foreground), 0.02);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-upsell__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cart-upsell__info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      text-align: left;
+    }
+
+    .cart-upsell__name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #111111;
+      text-decoration: none;
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .cart-upsell__name:hover {
+      text-decoration: underline;
+    }
+
+    .cart-upsell__price-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .cart-upsell__price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #E30613;
+    }
+
+    .cart-upsell__compare {
+      font-size: 1.1rem;
+      color: #767676;
+      text-decoration: line-through;
+    }
+
+    .cart-upsell__badge {
+      background-color: #E2F6EA;
+      color: #107C41;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      display: inline-block;
+      line-height: 1.1;
+    }
+
+    .cart-upsell__add-btn {
+      margin-top: 0.35rem;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem 1.2rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #E30613;
+      background-color: #ffffff;
+      border: 1.5px solid #E30613;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+      line-height: 1.2;
+      font-family: inherit;
+    }
+
+    .cart-upsell__add-btn:hover:not(:disabled) {
+      background-color: #E30613;
+      color: #ffffff;
+    }
+
+    .cart-upsell__add-btn.is-loading,
+    .cart-upsell__add-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+
+  <div class="cart-upsell" aria-label="You may also like">
+    <div class="cart-upsell__header">
+      <h3 class="cart-upsell__title">You may also like</h3>
+    </div>
+    <div class="cart-upsell__list" role="list">
+      {{ upsell_cards_trimmed }}
+    </div>
+  </div>
+{%- endif -%}

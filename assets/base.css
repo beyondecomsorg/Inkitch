@@ -2534,6 +2534,7 @@ input[type='checkbox'] {
   display: flex;
   grid-area: icons;
   justify-self: end;
+  align-items: center;
   padding-right: 0.8rem;
 }
 
@@ -2543,7 +2544,7 @@ input[type='checkbox'] {
   overflow: hidden;
 }
 
-.header__icon:not(.header__icon--summary),
+.header__icon,
 .header__icon span {
   display: flex;
   align-items: center;
@@ -2556,6 +2557,10 @@ input[type='checkbox'] {
 
 .header__icon span {
   height: 100%;
+}
+
+span.header__menu-sale-badge{
+  height: 10px !important;
 }
 
 .header__icon .svg-wrapper {
@@ -3742,15 +3747,16 @@ details-disclosure > details {
 .card-wrapper .custom-product-buttons .cart-btn,
 .card-wrapper .custom-product-buttons .choose-btn,
 .card-wrapper .quick-add__submit,
-.card-wrapper product-form .button {
+.card-wrapper product-form .button,
+.card-wrapper .custom-product-buttons button {
   flex: none !important;
   width: 100% !important;
   box-sizing: border-box !important;
   min-height: 40px;
-  padding: 14px 16px;
-  font-size: 1rem !important;
+  padding: 10px 8px !important;
+  font-size: 1.15rem !important;
   font-weight: 600 !important;
-  letter-spacing: 0.03em !important;
+  letter-spacing: 0.02em !important;
   text-decoration: none !important;
   text-align: center !important;
   display: flex !important;
@@ -3760,6 +3766,33 @@ details-disclosure > details {
   color: #C8102E !important;
   border: 1.5px solid #C8102E !important;
   border-radius: 8px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+
+.card-wrapper .custom-product-buttons .cart-btn span,
+.card-wrapper .custom-product-buttons .choose-btn span,
+.card-wrapper .quick-add__submit span,
+.card-wrapper product-form .button span {
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  font-size: inherit !important;
+}
+
+@media screen and (max-width: 749px) {
+  .card-wrapper .custom-product-buttons .cart-btn,
+  .card-wrapper .custom-product-buttons .choose-btn,
+  .card-wrapper .quick-add__submit,
+  .card-wrapper product-form .button,
+  .card-wrapper .custom-product-buttons button {
+    padding: 8px 4px !important;
+    font-size: 1.05rem !important;
+    min-height: 36px !important;
+    letter-spacing: 0.01em !important;
+  }
 }
 .card-wrapper .custom-product-buttons .cart-btn:hover,
 .card-wrapper .custom-product-buttons .choose-btn:hover,
@@ -3841,10 +3874,12 @@ a.full-unstyled-link {
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
-    line-height: 1.5;
-    min-height: 4.5em;
-    max-height: 4.5em;
+    line-height: 1.4;
+    min-height: 4.2em;
+    max-height: 4.2em;
     text-transform: uppercase;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
 }
 body a.cart-btn.choose-btn,
 .custom-product-buttons .button.cart-btn{

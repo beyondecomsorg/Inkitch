@@ -1,0 +1,626 @@
+{% comment %}
+  Banner with Products Section
+  Left: Large banner image with text overlay (paragraph + big heading)
+  Right: 2x2 grid of products with image, gradient overlay, title, and price
+{% endcomment %}
+
+{%- style -%}
+  #banner-products-{{ section.id }} {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    margin-top: 0;
+    margin-bottom: 0;
+    background-color: {{ section.settings.background_color }};
+  }
+
+  @media screen and (max-width: 989px) {
+    #banner-products-{{ section.id }} {
+      padding-top: 15px;
+      padding-bottom: 15px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #banner-products-{{ section.id }} {
+      padding-top: 15px;
+      padding-bottom: 15px;
+    }
+  }
+
+  .bp-container-{{ section.id }} {
+    width: 100%;
+    margin: 0 auto;
+    {% if section.settings.full_width %}
+      padding: 0 16px;
+      max-width: 100%;
+    {% else %}
+      max-width: var(--page-width, 1200px);
+      padding: 0 16px;
+    {% endif %}
+    box-sizing: border-box;
+  }
+
+  .bp-grid-wrapper-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: {{ section.settings.grid_gap }}px;
+    align-items: stretch;
+    min-height: {{ section.settings.desktop_min_height }}px;
+  }
+
+  /* ═══ LEFT BANNER ═══ */
+  .bp-banner-card-{{ section.id }} {
+    position: relative;
+    isolation: isolate;
+    border-radius: {{ section.settings.corner_radius }}px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: #ffffff;
+    min-height: 100%;
+    background-color: #222222;
+  }
+
+  .bp-banner-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1;
+  }
+
+  .bp-banner-card-{{ section.id }}:hover .bp-banner-bg-img {
+    transform: scale(1.03);
+  }
+
+  .bp-banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 | times: 0.6 }}) 0%,
+      rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 | times: 0.8 }}) 50%,
+      rgba(0, 0, 0, {{ section.settings.overlay_opacity | divided_by: 100.0 }}) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .bp-banner-content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: clamp(20px, 3.5vw, 40px);
+    box-sizing: border-box;
+  }
+
+  .bp-banner-body {
+    max-width: 440px;
+    margin-top: auto;
+    margin-bottom: clamp(24px, 4vw, 48px);
+  }
+
+  .bp-banner-body-text {
+    font-size: clamp(13px, 1.1vw, 15px);
+    line-height: 1.6;
+    color: {{ section.settings.text_color }};
+    margin: 0;
+    font-weight: 400;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+
+  .bp-banner-heading {
+    font-size: clamp(28px, 3.5vw, 46px);
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: {{ section.settings.heading_color }};
+    margin: 0;
+    letter-spacing: 0.03em;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  }
+
+  /* ═══ RIGHT PRODUCTS GRID ═══ */
+  .bp-products-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: {{ section.settings.grid_gap }}px;
+    height: 100%;
+  }
+
+  .bp-product-card {
+    position: relative;
+    isolation: isolate;
+    border-radius: {{ section.settings.corner_radius }}px;
+    overflow: hidden;
+    background-color: #f4f4f4;
+    text-decoration: none;
+    display: block;
+    aspect-ratio: 1 / 1.05;
+    min-height: 0;
+  }
+
+  .bp-product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bp-product-card:hover .bp-product-img {
+    transform: scale(1.05);
+  }
+
+  .bp-product-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.45) 35%,
+      rgba(0, 0, 0, 0.1) 60%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.3s ease;
+  }
+
+  .bp-product-card:hover .bp-product-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.55) 40%,
+      rgba(0, 0, 0, 0.15) 65%,
+      transparent 100%
+    );
+  }
+
+  .bp-product-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: clamp(10px, 1.5vw, 18px);
+    z-index: 3;
+    color: #ffffff;
+    box-sizing: border-box;
+  }
+
+  .bp-product-title {
+    font-size: clamp(13px, 1.1vw, 16px);
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0 0 4px 0;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  }
+
+  .bp-product-price {
+    font-size: clamp(12px, 1vw, 15px);
+    font-weight: 500;
+    color: #ffffff;
+    margin: 0;
+    opacity: 0.95;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  }
+
+  .bp-placeholder-box {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #2b3a42;
+    color: #94a3b8;
+  }
+
+  .bp-placeholder-box svg {
+    width: 45%;
+    height: 45%;
+    opacity: 0.45;
+  }
+
+  /* ═══ RESPONSIVE ═══ */
+  @media screen and (max-width: 900px) {
+    .bp-grid-wrapper-{{ section.id }} {
+      grid-template-columns: 1fr;
+      min-height: auto;
+    }
+
+    .bp-banner-card-{{ section.id }} {
+      min-height: 340px;
+    }
+
+    .bp-banner-body {
+      margin-top: 24px;
+      margin-bottom: 16px;
+    }
+
+    .bp-products-grid-{{ section.id }} {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 550px) {
+    .bp-banner-card-{{ section.id }} {
+      min-height: 280px;
+    }
+
+    .bp-banner-content {
+      padding: 16px;
+    }
+
+    .bp-banner-heading {
+      font-size: 26px;
+    }
+
+    .bp-products-grid-{{ section.id }} {
+      gap: 6px;
+    }
+
+    .bp-product-info {
+      padding: 8px 10px;
+    }
+
+    .bp-product-title {
+      font-size: 12px;
+    }
+
+    .bp-product-price {
+      font-size: 11px;
+    }
+  }
+{%- endstyle -%}
+
+<div id="banner-products-{{ section.id }}" class="banner-products-section">
+  <div class="bp-container-{{ section.id }}">
+    <div class="bp-grid-wrapper-{{ section.id }}">
+
+      {% comment %} ── LEFT BANNER ── {% endcomment %}
+      {%- if section.settings.banner_link != blank -%}
+        <a href="{{ section.settings.banner_link }}" class="bp-banner-card-{{ section.id }}" aria-label="{{ section.settings.heading | escape }}">
+      {%- else -%}
+        <div class="bp-banner-card-{{ section.id }}">
+      {%- endif -%}
+
+        {%- if section.settings.banner_image != blank -%}
+          <img
+            src="{{ section.settings.banner_image | image_url: width: 1200 }}"
+            srcset="{{ section.settings.banner_image | image_url: width: 600 }} 600w,
+                    {{ section.settings.banner_image | image_url: width: 900 }} 900w,
+                    {{ section.settings.banner_image | image_url: width: 1200 }} 1200w"
+            sizes="(max-width: 900px) 100vw, 50vw"
+            alt="{{ section.settings.banner_image.alt | default: section.settings.heading | escape }}"
+            loading="lazy"
+            class="bp-banner-bg-img"
+          >
+        {%- else -%}
+          <div class="bp-placeholder-box">
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          </div>
+        {%- endif -%}
+
+        <div class="bp-banner-overlay"></div>
+
+        <div class="bp-banner-content">
+          <div class="bp-banner-top"></div>
+
+          <div class="bp-banner-body">
+            {%- if section.settings.description != blank -%}
+              <div class="bp-banner-body-text">
+                {{ section.settings.description }}
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.heading != blank -%}
+            <h2 class="bp-banner-heading">
+              {{ section.settings.heading }}
+            </h2>
+          {%- endif -%}
+        </div>
+
+      {%- if section.settings.banner_link != blank -%}
+        </a>
+      {%- else -%}
+        </div>
+      {%- endif -%}
+
+      {% comment %} ── RIGHT PRODUCTS GRID ── {% endcomment %}
+      <div class="bp-products-grid-{{ section.id }}">
+        {%- for block in section.blocks -%}
+          {%- assign card_product = block.settings.product -%}
+          {%- assign card_image = block.settings.custom_image | default: card_product.featured_media -%}
+          {%- assign card_title = block.settings.custom_title -%}
+          {%- if card_title == blank and card_product != blank -%}
+            {%- assign card_title = card_product.title -%}
+          {%- elsif card_title == blank -%}
+            {%- assign card_title = 'Product Title' -%}
+          {%- endif -%}
+
+          {%- assign card_price = block.settings.custom_price -%}
+          {%- if card_price == blank and card_product != blank -%}
+            {%- assign card_price = card_product.price | money -%}
+          {%- elsif card_price == blank -%}
+            {%- assign card_price = 'Rs. 1,499' -%}
+          {%- endif -%}
+
+          {%- assign card_link = block.settings.custom_link | default: card_product.url -%}
+
+          <a
+            href="{{ card_link | default: '#' }}"
+            class="bp-product-card"
+            {{ block.shopify_attributes }}
+            aria-label="{{ card_title | escape }}"
+          >
+            {%- if card_image != blank -%}
+              <img
+                src="{{ card_image | image_url: width: 600 }}"
+                srcset="{{ card_image | image_url: width: 350 }} 350w,
+                        {{ card_image | image_url: width: 600 }} 600w"
+                sizes="(max-width: 550px) 50vw, (max-width: 900px) 50vw, 25vw"
+                alt="{{ card_image.alt | default: card_title | escape }}"
+                loading="lazy"
+                class="bp-product-img"
+              >
+            {%- else -%}
+              <div class="bp-placeholder-box">
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+            {%- endif -%}
+
+            <div class="bp-product-overlay"></div>
+
+            <div class="bp-product-info">
+              <h3 class="bp-product-title">{{ card_title }}</h3>
+              <p class="bp-product-price">{{ card_price }}</p>
+            </div>
+          </a>
+        {%- else -%}
+          {%- for i in (1..4) -%}
+            <div class="bp-product-card">
+              <div class="bp-placeholder-box">
+                {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+              <div class="bp-product-overlay"></div>
+              <div class="bp-product-info">
+                <h3 class="bp-product-title">Product {{ i }}</h3>
+                <p class="bp-product-price">Rs. 999</p>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Banner with Products",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full Width Container",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "desktop_min_height",
+      "label": "Desktop Minimum Height",
+      "min": 450,
+      "max": 800,
+      "step": 10,
+      "unit": "px",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "label": "Grid Gap",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "corner_radius",
+      "label": "Corner Radius",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section Background",
+      "default": "transparent"
+    },
+    {
+      "type": "header",
+      "content": "Left Banner"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Banner Image"
+    },
+    {
+      "type": "url",
+      "id": "banner_link",
+      "label": "Banner Link"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay Darkness",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Banner Paragraph / Story",
+      "default": "<p>Every season comes with a new perspective.<br><br>Each piece begins with an idea and ends with a story worth wearing.<br><br>Discover our latest collection of premium essentials and expressive designs, created for those who wear their vibe with confidence.</p>"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Banner Big Heading",
+      "default": "NEW ARRIVALS"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Paragraph Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top Padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom Padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_item",
+      "name": "Product Card",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "header",
+          "content": "Or Custom Overrides"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_image",
+          "label": "Custom Image"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom Title"
+        },
+        {
+          "type": "text",
+          "id": "custom_price",
+          "label": "Custom Price (e.g. Rs. 1,499)"
+        },
+        {
+          "type": "url",
+          "id": "custom_link",
+          "label": "Custom Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Banner with Products",
+      "settings": {
+        "heading": "NEW ARRIVALS",
+        "padding_top": 15,
+        "padding_bottom": 15
+      },
+      "blocks": [
+        {
+          "type": "product_item",
+          "settings": {
+            "custom_title": "Find your Purpose Men's Tee",
+            "custom_price": "Rs. 1,499"
+          }
+        },
+        {
+          "type": "product_item",
+          "settings": {
+            "custom_title": "Shape Theory Women's Tee",
+            "custom_price": "Rs. 1,299"
+          }
+        },
+        {
+          "type": "product_item",
+          "settings": {
+            "custom_title": "Lil Miss Sunshine Girl's Tee",
+            "custom_price": "Rs. 799"
+          }
+        },
+        {
+          "type": "product_item",
+          "settings": {
+            "custom_title": "Perfect Fusion Boy's Tee",
+            "custom_price": "Rs. 899"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

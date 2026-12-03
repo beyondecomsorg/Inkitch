@@ -13,7 +13,9 @@
     display: block;
     width: 100%;
     background: linear-gradient(135deg, #8b0000 0%, #c0000f 40%, #E30613 100%) !important;
-    padding: 70px 24px !important;
+    padding: 15px 24px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
     position: relative !important;
     overflow: hidden !important;
     box-sizing: border-box;
@@ -44,7 +46,7 @@
 
   /* ── Header ─────────────────────────────────────────────────────────── */
   .ai-testimonial-header-{{ ai_gen_id }} {
-    position: relative; z-index: 2; text-align: center; margin-bottom: 50px;
+    position: relative; z-index: 2; text-align: center; margin-bottom: 14px;
   }
   .ai-testimonial-slider__heading-{{ ai_gen_id }} {
     font-size: 34px !important; font-weight: 800 !important;
@@ -54,11 +56,11 @@
   }
   .ai-testimonial-heading-accent-{{ ai_gen_id }} {
     width: 60px; height: 3px; background-color: #ffffff;
-    opacity: 0.6; margin: 10px auto 0;
+    opacity: 0.6; margin: 6px auto 0;
   }
   .ai-testimonial-subtitle-{{ ai_gen_id }} {
     color: rgba(255,255,255,0.75); font-size: 14px;
-    margin-top: 10px; margin-bottom: 0; text-align: center;
+    margin-top: 6px; margin-bottom: 0; text-align: center;
   }
 
   /* ── Viewport + track (JS injects .ikt-slides-track inside) ─────────── */
@@ -215,18 +217,24 @@
 
   /* ── Desktop adjustments ─────────────────────────────────────────────── */
   @media screen and (min-width: 901px) {
-    .ai-testimonial-slider-{{ ai_gen_id }} { padding: 80px 40px !important; }
+    .ai-testimonial-slider-{{ ai_gen_id }} { padding: 15px 40px !important; }
     .ai-testimonial-slides-{{ ai_gen_id }} {
       max-width: 1200px;
       margin: 0 auto;
     }
   }
 
+  @media screen and (max-width: 900px) {
+    .ai-testimonial-slider-{{ ai_gen_id }} { padding: 15px 24px !important; }
+    .ai-testimonial-header-{{ ai_gen_id }} { margin-bottom: 12px !important; }
+  }
+
   /* ── Mobile tweaks ───────────────────────────────────────────────────── */
-  @media screen and (max-width: 600px) {
-    .ai-testimonial-slider-{{ ai_gen_id }} { padding: 50px 16px !important; }
+  @media screen and (max-width: 749px) {
+    .ai-testimonial-slider-{{ ai_gen_id }} { padding: 15px 16px !important; }
+    .ai-testimonial-header-{{ ai_gen_id }} { margin-bottom: 12px !important; }
     .ai-testimonial-slider__heading-{{ ai_gen_id }} { font-size: 26px !important; }
-    .ikt-testimonial-card { padding: 24px 20px !important; }
+    .ikt-testimonial-card { padding: 20px 18px !important; }
     .ikt-testimonial-text { font-size: 14px !important; }
   }
 {% endstyle %}

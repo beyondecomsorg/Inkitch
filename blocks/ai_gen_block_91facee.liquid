@@ -114,7 +114,9 @@
 {% style %}
   .ai-marketplace-showcase-{{ ai_gen_id }} {
     display: block !important;
-    padding: 60px 24px !important;
+    padding: 15px 24px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
     overflow: hidden !important;
     background-color: #fafafa !important;
 
@@ -125,8 +127,29 @@
 
   .ai-marketplace-header-{{ ai_gen_id }} {
     text-align: center !important;
-    margin-bottom: 40px !important;
+    margin-bottom: 10px !important;
     padding: 0 20px !important;
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-marketplace-showcase-{{ ai_gen_id }} {
+      padding: 15px 20px !important;
+    }
+
+    .ai-marketplace-header-{{ ai_gen_id }} {
+      margin-bottom: 8px !important;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-marketplace-showcase-{{ ai_gen_id }} {
+      padding: 15px 16px !important;
+    }
+
+    .ai-marketplace-header-{{ ai_gen_id }} {
+      margin-bottom: 8px !important;
+      padding: 0 8px !important;
+    }
   }
 
   .ai-marketplace-title-{{ ai_gen_id }} {
@@ -135,20 +158,17 @@
     color: #111111 !important;
     text-align: center !important;
     margin: 0 !important;
-    line-height: 1.2 !important;
+    line-height: 1.15 !important;
   }
 
   .ai-marketplace-title-accent-{{ ai_gen_id }} {
-    width: 60px !important;
-    height: 3px !important;
-    background-color: #E30613 !important;
-    margin: 10px auto 0 !important;
+    display: none !important;
   }
 
   .ai-marketplace-subtitle-{{ ai_gen_id }} {
     font-size: var(--font-size-body) !important;
     color: #888888 !important;
-    margin-top: 8px !important;
+    margin-top: 4px !important;
     margin-bottom: 0 !important;
     text-align: center !important;
   }
