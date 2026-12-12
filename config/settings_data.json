@@ -127,8 +127,10 @@
     "show_vendor": false,
     "cart_drawer_collection": "best-seller",
     "cart_color_scheme": "scheme-1",
-    "cp_tier1_headline": "BUY 1 MORE PRODUCT TO UNLOCK 5% OFF",
+    "cp_enable": false,
+    "cp_tier1_headline": "",
     "cp_tier1_step": "",
+    "cp_tier1_value": "",
     "cp_tier2_headline": "BUY 1 MORE PRODUCT TO UNLOCK 10% OFF",
     "cp_tier2_coupon": "EXTRA5",
     "cp_tier3_headline": "EXTRA 10% OFF UNLOCKED - CODE: EXTRA10",
@@ -190,22 +192,6 @@
           "agent_inherit_fonts": true,
           "agent_font": "system_ui_n4",
           "agent_border_radius": 16
-        }
-      },
-      "16510219240223340300": {
-        "type": "shopify://apps/whatmore-shoppable-videos/blocks/app-embed/20db8a72-315a-4364-8885-64219ee48303",
-        "disabled": true,
-        "settings": {
-          "minimized_video_position": "right",
-          "horizontal-padding": 5,
-          "vertical-padding": 150,
-          "app-size": 50,
-          "minimized_video_position_landscape": "right",
-          "horizontal-padding-landscape": 5,
-          "vertical-padding-landscape": 150,
-          "app-size-landscape": 50,
-          "video-title": "",
-          "use-variant": "false"
         }
       },
       "1232542678405107163": {
