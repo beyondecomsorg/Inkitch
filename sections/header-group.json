@@ -16,6 +16,7 @@
       "blocks": {
         "announcement_DCqyRd": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "Free Shipping across India",
             "link": ""
