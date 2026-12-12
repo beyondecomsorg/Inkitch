@@ -64,7 +64,7 @@
           "type": "delivery_info",
           "settings": {
             "prefix_text": "Receive by 3-5 days",
-            "suffix_text": "Free Shipping",
+            "suffix_text": "Free Shipping Above ₹499",
             "enable_icon": true,
             "icon_size": 20,
             "text_color": "#555555",

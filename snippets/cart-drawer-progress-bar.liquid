@@ -1,10 +1,8 @@
 {% comment %}
-  Cart Drawer Progress Bar – Matches Reference Design
-  - Using Brand Color: #E30613 (Inkitch Red)
-  - Non-overlapping regular flow layout
-  - 3 Milestones: BUY 1 (Free Shipping), BUY 2 (5% Off), BUY 3 (10% Off)
-  - Copyable Coupon Box (BUY2G5 / BUY3G10) with one-click copy feedback
-  - Customizable via Shopify Theme Settings > Cart Progress Bar
+  Cart Drawer Progress Bar – 3-Step Horizontal Track
+  - Top bar: Free Shipping Above ₹499
+  - Dynamic status headline ("Add ₹X more to unlock FREE Shipping" / Buy 2 / Buy 3)
+  - 3 evenly spaced columns so labels never clip at left/right edges
 {% endcomment %}
 
 {%- liquid
@@ -17,109 +15,102 @@
 
 {%- if show_bar -%}
 {%- liquid
-  assign cart_qty      = cart.item_count | plus: 0
+  assign cart_qty = cart.item_count | plus: 0
+  assign cart_total_paise = cart.total_price | plus: 0
+  assign free_ship_threshold_paise = 49900
+  assign brand_color = settings.cp_theme_color | default: "#E30613"
 
-  assign brand_color   = settings.cp_theme_color   | default: "#E30613"
-
-  assign tier1_step    = settings.cp_tier1_step    | default: ""
-  assign tier1_val     = settings.cp_tier1_value   | default: "FREE SHIPPING"
-  assign tier1_head    = settings.cp_tier1_headline | default: "BUY 1 MORE PRODUCT TO UNLOCK 5% OFF"
-
-  assign tier2_step    = settings.cp_tier2_step    | default: "BUY 2"
-  assign tier2_val     = settings.cp_tier2_value   | default: "+5% OFF"
-  assign tier2_coupon  = settings.cp_tier2_coupon  | default: "EXTRA5"
-  assign tier2_sub     = settings.cp_tier2_sub     | default: "5% OFF UNLOCKED"
-  assign tier2_head    = settings.cp_tier2_headline | default: "BUY 1 MORE PRODUCT TO UNLOCK 10% OFF"
-
-  assign tier3_step    = settings.cp_tier3_step    | default: "BUY 3"
-  assign tier3_val     = settings.cp_tier3_value   | default: "+10% OFF"
-  assign tier3_coupon  = settings.cp_tier3_coupon  | default: "EXTRA10"
-  assign tier3_sub     = settings.cp_tier3_sub     | default: "10% OFF UNLOCKED"
-  assign tier3_head    = settings.cp_tier3_headline | default: "EXTRA 10% OFF UNLOCKED - CODE: EXTRA10"
-
-  assign coupon_prefix = settings.cp_coupon_label  | default: "Coupon unlocked:"
-  assign coupon_btn    = settings.cp_coupon_btn    | default: "COPY"
-
-  if cart_qty >= 3
-    assign active_tier  = 3
-    assign progress_pct = 100
-    assign show_coupon  = true
-    assign active_code  = tier3_coupon
-    assign discount_txt = tier3_sub
-    if tier3_head contains '[code]'
-      assign top_banner = tier3_head | replace: '[code]', active_code
-    else
-      assign top_banner = tier3_head
-    endif
-  elsif cart_qty >= 2
-    assign active_tier  = 2
-    assign progress_pct = 50
-    assign show_coupon  = true
-    assign active_code  = tier2_coupon
-    assign discount_txt = tier2_sub
-    if tier2_head contains '[code]'
-      assign top_banner = tier2_head | replace: '[code]', active_code
-    else
-      assign top_banner = tier2_head
-    endif
-  elsif cart_qty >= 1
-    assign active_tier  = 1
-    assign progress_pct = 0
-    assign show_coupon  = false
-    assign active_code  = ""
-    assign discount_txt = ""
-    assign top_banner   = tier1_head
+  assign remaining_paise = free_ship_threshold_paise | minus: cart_total_paise
+  if remaining_paise > 0
+    assign remaining_rupees = remaining_paise | divided_by: 100.0 | ceil
+    assign free_ship_unlocked = false
   else
-    assign active_tier  = 0
-    assign progress_pct = 0
-    assign show_coupon  = false
-    assign active_code  = ""
-    assign discount_txt = ""
-    assign top_banner   = tier1_head
+    assign remaining_rupees = 0
+    assign free_ship_unlocked = true
+  endif
+
+  assign tier1_top = "₹499"
+  assign tier1_bottom = "FREE SHIPPING"
+
+  assign tier2_top = settings.cp_tier2_step | default: "BUY 2"
+  assign tier2_bottom = settings.cp_tier2_value | default: "+5% OFF"
+
+  assign tier3_top = settings.cp_tier3_step | default: "BUY 3"
+  assign tier3_bottom = settings.cp_tier3_value | default: "+10% OFF"
+
+  if cart_qty >= 3 and free_ship_unlocked
+    assign active_tier = 3
+    assign progress_pct = 100
+    assign status_headline = "EXTRA 10% OFF UNLOCKED!"
+  elsif cart_qty >= 2 and free_ship_unlocked
+    assign active_tier = 2
+    assign progress_pct = 50
+    assign status_headline = "Buy 1 more product to unlock +10% OFF"
+  elsif free_ship_unlocked
+    assign active_tier = 1
+    assign progress_pct = 16.67
+    assign status_headline = "FREE Shipping unlocked! Buy 1 more for +5% OFF"
+  else
+    assign active_tier = 0
+    assign progress_pct = cart_total_paise | times: 16.67 | divided_by: free_ship_threshold_paise | round: 1
+    if progress_pct < 4 and cart_total_paise > 0
+      assign progress_pct = 4
+    endif
+    assign status_headline = "Add ₹" | append: remaining_rupees | append: " more to unlock FREE Shipping"
   endif
 -%}
 
 <style>
-  /* Outer Card */
   .cart-pb-card {
     background: #ffffff;
     border: 1px solid #EAEAEA;
     border-radius: 10px;
-    padding: 10px 12px;
+    overflow: hidden;
     margin: 0.3rem 0 0.6rem 0;
     box-sizing: border-box;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   }
 
-  /* Top Headline Banner */
+  .cart-pb-top-bar {
+    background: {{ brand_color }};
+    color: #ffffff;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 5px 10px;
+    line-height: 1.25;
+  }
+
+  .cart-pb-body {
+    padding: 8px 10px 10px 10px;
+    box-sizing: border-box;
+  }
+
   .cart-pb-headline {
     text-align: center;
-    font-size: clamp(1.0rem, 2.9vw, 1.25rem);
+    font-size: clamp(1.1rem, 3vw, 1.25rem);
     font-weight: 800;
     color: {{ brand_color }};
-    letter-spacing: 0.02em;
-    margin-bottom: 0.7rem;
+    margin: 0 0 8px 0;
     line-height: 1.25;
-    text-transform: uppercase;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  /* Track Container (Normal Flow, No Absolute Collapsing) */
   .cart-pb-track-wrap {
     position: relative;
-    margin: 0 22px 4px 22px;
+    width: 100%;
     box-sizing: border-box;
   }
 
-  /* Connecting Line Behind Circles */
   .cart-pb-track-line {
     position: absolute;
-    top: 12px;
-    left: 14px;
-    right: 14px;
-    height: 3px;
+    top: 31px;
+    left: 0;
+    right: 0;
+    height: 4px;
     background-color: #E5E7EB !important;
     border-radius: 99px;
     overflow: hidden;
@@ -129,18 +120,17 @@
 
   .cart-pb-track-fill {
     display: block !important;
-    height: 3px !important;
-    min-height: 3px !important;
+    height: 4px !important;
+    min-height: 4px !important;
     background-color: {{ brand_color }} !important;
     border-radius: 99px;
     transition: width 0.3s ease;
   }
 
-  /* Milestone Nodes in Normal Flow */
   .cart-pb-nodes {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
     position: relative;
     z-index: 2;
   }
@@ -149,11 +139,21 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 28px;
-    flex-shrink: 0;
+    text-align: center;
+    padding: 0 4px;
+    box-sizing: border-box;
+    min-width: 0;
   }
 
-  /* Node Circle Badge */
+  .cart-pb-node-top {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #111827;
+    line-height: 1.2;
+    margin-bottom: 5px;
+    white-space: nowrap;
+  }
+
   .cart-pb-circle {
     width: 28px;
     height: 28px;
@@ -165,7 +165,7 @@
     justify-content: center;
     color: #64748B;
     transition: all 0.3s ease;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
     box-sizing: border-box;
   }
 
@@ -182,7 +182,6 @@
     line-height: 1;
   }
 
-  /* Active Node State - Brand Color */
   .cart-pb-node.is-active .cart-pb-circle {
     background: {{ brand_color }};
     border-color: {{ brand_color }};
@@ -190,42 +189,23 @@
     box-shadow: 0 2px 6px rgba(227, 6, 19, 0.25);
   }
 
-  /* Labels below Circle */
-  .cart-pb-node-labels {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 4px;
-    text-align: center;
-    width: max-content;
-  }
-
-  .cart-pb-node-step {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: #111827;
-    text-transform: uppercase;
-    line-height: 1.2;
-  }
-
-  .cart-pb-node-val {
+  .cart-pb-node-bottom {
+    margin-top: 5px;
     font-size: 0.95rem;
     font-weight: 700;
     color: #475569;
-    margin-top: 1px;
     line-height: 1.2;
-    white-space: nowrap;
+    text-transform: uppercase;
   }
 
-  .cart-pb-node.is-active .cart-pb-node-val {
+  .cart-pb-node.is-active .cart-pb-node-bottom {
     color: #111827;
   }
 
-  /* Discount Badge Pill */
   .cart-pb-badge {
     background: #DCFCE7;
     color: #15803D;
-    padding: 1px 4px;
+    padding: 1px 5px;
     border-radius: 4px;
     font-weight: 700;
     font-size: 0.9rem;
@@ -233,228 +213,90 @@
   }
 
   @media screen and (max-width: 749px) {
-    .cart-pb-card {
-      padding: 8px 10px;
-      margin: 0.25rem 0 0.5rem 0;
+    .cart-pb-top-bar {
+      font-size: 1.05rem;
+      padding: 4px 8px;
+    }
+
+    .cart-pb-body {
+      padding: 7px 8px 9px 8px;
     }
 
     .cart-pb-headline {
       font-size: 1.05rem;
-      letter-spacing: 0.015em;
-      margin-bottom: 0.6rem;
+      margin-bottom: 6px;
     }
-  }
 
-  /* Coupon Box (Never Overflows) */
-  .cart-pb-coupon {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #F0FDF4;
-    border: 1.5px dashed #4ADE80;
-    border-radius: 8px;
-    padding: 7px 8px;
-    gap: 6px;
-    margin-top: 6px;
-    box-sizing: border-box;
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .cart-pb-coupon-left {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-    flex: 1 1 auto;
-    overflow: hidden;
-  }
-
-  .cart-pb-coupon-tag-icon {
-    width: 24px;
-    height: 24px;
-    border-radius: 5px;
-    background: #DCFCE7;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: #15803D;
-  }
-
-  .cart-pb-coupon-tag-icon svg {
-    width: 13px;
-    height: 13px;
-    fill: currentColor;
-  }
-
-  .cart-pb-coupon-text {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    min-width: 0;
-    overflow: hidden;
-  }
-
-  .cart-pb-coupon-title {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #111827;
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .cart-pb-coupon-title strong {
-    font-weight: 800;
-    color: {{ brand_color }};
-  }
-
-  .cart-pb-coupon-sub {
-    font-size: 9.5px;
-    font-weight: 800;
-    color: #166534;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .cart-pb-coupon-right {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-
-  .cart-pb-coupon-pill {
-    background: #ffffff;
-    border: 1px solid #CBD5E1;
-    border-radius: 5px;
-    padding: 4px 7px;
-    font-size: 11px;
-    font-weight: 800;
-    color: {{ brand_color }};
-    letter-spacing: 0.05em;
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-
-  .cart-pb-coupon-btn {
-    background: {{ brand_color }};
-    color: #ffffff;
-    border: none;
-    border-radius: 5px;
-    padding: 5px 11px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.05em;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    line-height: 1.2;
-    text-transform: uppercase;
-    white-space: nowrap;
-    box-shadow: 0 1px 3px rgba(227, 6, 19, 0.2);
-  }
-
-  @media screen and (max-width: 370px) {
-    .cart-pb-coupon-code-span {
-      display: none;
+    .cart-pb-node-top {
+      font-size: 1.0rem;
     }
-  }
 
-  .cart-pb-coupon-btn:hover {
-    background: #c40410;
-    transform: translateY(-1px);
-  }
-
-  .cart-pb-coupon-btn.copied {
-    background: #15803D !important;
-    box-shadow: 0 2px 4px rgba(21, 128, 61, 0.2) !important;
+    .cart-pb-node-bottom {
+      font-size: 0.88rem;
+    }
   }
 </style>
 
-<div class="cart-pb-card" id="cart-pb-card" data-qty="{{ cart_qty }}">
-  <!-- Top Headline from Customizer -->
-  <div class="cart-pb-headline">
-    {{ top_banner }}
+<div
+  class="cart-pb-card"
+  id="cart-pb-card"
+  data-qty="{{ cart_qty }}"
+  data-total="{{ cart_total_paise }}"
+>
+  <div class="cart-pb-top-bar">
+    Free Shipping Above ₹499
   </div>
 
-  <!-- Progress Bar with 3 circular nodes in Normal Flow (Never overlaps) -->
-  <div class="cart-pb-track-wrap">
-    <!-- Connecting line -->
-    <div class="cart-pb-track-line">
-      <div
-        class="cart-pb-track-fill"
-        style="width: {{ progress_pct }}% !important; height: 4px !important; background-color: {{ brand_color }} !important; display: block !important;"
-      ></div>
+  <div class="cart-pb-body">
+    <div class="cart-pb-headline">
+      {{ status_headline }}
     </div>
 
-    <!-- 3 Nodes -->
-    <div class="cart-pb-nodes">
-      <!-- Node 1: BUY 1 / FREE SHIPPING -->
-      <div class="cart-pb-node cart-pb-node--1{% if active_tier >= 1 %} is-active{% endif %}">
-        <div class="cart-pb-circle">
-          <!-- Tag icon -->
-          <svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
-            <line x1="7" y1="7" x2="7.01" y2="7"></line>
-          </svg>
-        </div>
-        <div class="cart-pb-node-labels">
-          <span class="cart-pb-node-step">{{ tier1_step }}</span>
-          <span class="cart-pb-node-val">{{ tier1_val }}</span>
-        </div>
+    <div class="cart-pb-track-wrap">
+      <div class="cart-pb-track-line">
+        <div
+          class="cart-pb-track-fill"
+          style="width: {{ progress_pct }}% !important; height: 4px !important; background-color: {{ brand_color }} !important; display: block !important;"
+        ></div>
       </div>
 
-      <!-- Node 2: BUY 2 / +5% OFF -->
-      <div class="cart-pb-node cart-pb-node--2{% if active_tier >= 2 %} is-active{% endif %}">
-        <div class="cart-pb-circle">
-          <!-- Tag icon -->
-          <svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
-            <line x1="7" y1="7" x2="7.01" y2="7"></line>
-          </svg>
+      <div class="cart-pb-nodes">
+        <!-- Node 1: ₹499 / FREE SHIPPING -->
+        <div class="cart-pb-node cart-pb-node--1{% if free_ship_unlocked %} is-active{% endif %}">
+          <span class="cart-pb-node-top">{{ tier1_top }}</span>
+          <div class="cart-pb-circle">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <span class="cart-pb-node-bottom">{{ tier1_bottom }}</span>
         </div>
-        <div class="cart-pb-node-labels">
-          <span class="cart-pb-node-step">{{ tier2_step }}</span>
-          <span class="cart-pb-node-val{% if active_tier >= 2 %} cart-pb-badge{% endif %}">{{ tier2_val }}</span>
-        </div>
-      </div>
 
-      <!-- Node 3: BUY 3 / +10% OFF -->
-      <div class="cart-pb-node cart-pb-node--3{% if active_tier >= 3 %} is-active{% endif %}">
-        <div class="cart-pb-circle">
-          <!-- % Icon -->
-          <span class="cart-pb-circle__pct">%</span>
+        <!-- Node 2: BUY 2 / +5% OFF -->
+        <div class="cart-pb-node cart-pb-node--2{% if active_tier >= 2 %} is-active{% endif %}">
+          <span class="cart-pb-node-top">{{ tier2_top }}</span>
+          <div class="cart-pb-circle">
+            <svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+              <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+          </div>
+          <span class="cart-pb-node-bottom{% if active_tier >= 2 %} cart-pb-badge{% endif %}">{{ tier2_bottom }}</span>
         </div>
-        <div class="cart-pb-node-labels">
-          <span class="cart-pb-node-step">{{ tier3_step }}</span>
-          <span class="cart-pb-node-val cart-pb-badge">{{ tier3_val }}</span>
+
+        <!-- Node 3: BUY 3 / +10% OFF -->
+        <div class="cart-pb-node cart-pb-node--3{% if active_tier >= 3 %} is-active{% endif %}">
+          <span class="cart-pb-node-top">{{ tier3_top }}</span>
+          <div class="cart-pb-circle">
+            <span class="cart-pb-circle__pct">%</span>
+          </div>
+          <span class="cart-pb-node-bottom cart-pb-badge">{{ tier3_bottom }}</span>
         </div>
       </div>
     </div>
   </div>
 </div>
-
-<script>
-  (function() {
-    var card = document.getElementById('cart-pb-card');
-    if (!card) return;
-    var fill = card.querySelector('.cart-pb-track-fill');
-    var qty = parseInt(card.getAttribute('data-qty') || '0', 10);
-    if (fill) {
-      if (qty >= 3) {
-        fill.style.setProperty('width', '100%', 'important');
-      } else if (qty >= 2) {
-        fill.style.setProperty('width', '50%', 'important');
-      } else {
-        fill.style.setProperty('width', '0%', 'important');
-      }
-    }
-  })();
-</script>
 {%- endif -%}

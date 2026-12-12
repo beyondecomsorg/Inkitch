@@ -882,7 +882,7 @@
                       {{- 'icon-truck.svg' | inline_asset_content -}}
                     </span>
                   </div>
-                  <span class="shipping-free-text">Free Shipping <span class="country-code">IN</span></span>
+                  <span class="shipping-free-text">Free Shipping Above ₹499 <span class="country-code">IN</span></span>
                 </div>
               {%- when 'sku' -%}
                 <p
@@ -1187,10 +1187,10 @@
                     <span>FDA Approved</span>
                   </div>
 
-                  <!-- ② Free Shipping — unchanged -->
+                  <!-- ② Free Shipping Above ₹499 -->
                   <div class="trust-badge-item">
                     {{- 'icon-box.svg' | inline_asset_content -}}
-                    <span>Free Shipping</span>
+                    <span>Free Shipping Above ₹499</span>
                   </div>
 
                   <!-- ③ 6 Months Warranty* — opens modal -->
@@ -3267,7 +3267,7 @@
         {
           "type": "inline_richtext",
           "id": "suffix_text",
-          "default": "Free Shipping **IN**",
+          "default": "Free Shipping Above ₹499 **IN**",
           "label": "Suffix Text"
         },
         {

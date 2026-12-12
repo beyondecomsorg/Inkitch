@@ -1469,13 +1469,13 @@
       },
       {
         "type": "header",
-        "content": "Milestone 1 (1 Item – Free Shipping)"
+        "content": "Milestone 1 (Free Shipping Above ₹499)"
       },
       {
         "type": "text",
         "id": "cp_tier1_headline",
         "label": "Milestone 1 Top Headline Text",
-        "default": "FREE SHIPPING UNLOCKED — BUY 2 FOR 5% OFF"
+        "default": "FREE SHIPPING ABOVE ₹499 — BUY 2 FOR 5% OFF"
       },
       {
         "type": "text",
@@ -1487,7 +1487,7 @@
         "type": "text",
         "id": "cp_tier1_value",
         "label": "Step 1 Offer Text",
-        "default": "FREE SHIPPING"
+        "default": "FREE SHIPPING ₹499+"
       },
       {
         "type": "header",
