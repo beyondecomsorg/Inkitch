@@ -445,30 +445,10 @@
             "padding_bottom": 36,
             "padding_left_right": 0
           }
-        },
-        "whatmore_shoppable_videos_app_block_GDEz48": {
-          "type": "shopify://apps/whatmore-shoppable-videos/blocks/app-block/20db8a72-315a-4364-8885-64219ee48303",
-          "disabled": true,
-          "settings": {
-            "heading": "",
-            "subheading": "W",
-            "widget-identity": "wgt_default",
-            "template-type": "template-b",
-            "title-font-size": 40,
-            "title-font-size-portrait": 24,
-            "subtitle-font-size": 18,
-            "subtitle-font-size-portrait": 14,
-            "landscape-padding": 40,
-            "top-bottom-padding": 20,
-            "scroll-video-tile-size": 80,
-            "scroll-video-tile-size-portrait": 80,
-            "min-height": 380
-          }
         }
       },
       "block_order": [
-        "reelfy_videos_reelfy_section_iccamU",
-        "whatmore_shoppable_videos_app_block_GDEz48"
+        "reelfy_videos_reelfy_section_iccamU"
       ],
       "settings": {
         "include_margins": true

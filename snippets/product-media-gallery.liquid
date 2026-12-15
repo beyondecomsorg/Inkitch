@@ -78,6 +78,7 @@
     ]
   </script>
   <div id="GalleryStatus-{{ section.id }}" class="visually-hidden" role="status"></div>
+  {% render 'hulkapps-wishlist-product-btn', product: product %}
   <slider-component id="GalleryViewer-{{ section.id }}" class="slider-mobile-gutter">
     <a class="skip-to-content-link button visually-hidden quick-add-hidden" href="#ProductInfo-{{ section.id }}">
       {{ 'accessibility.skip_to_product_info' | t }}

@@ -45,6 +45,7 @@
   .ai-product-carousel-slide-{{ ai_gen_id }} {
     flex: 0 0 calc((100% - {{ block.settings.slide_gap | times: 2 }}px) / {{ block.settings.slides_per_view }});
     min-width: 0;
+    position: relative;
   }
 
   .ai-product-card-wrapper-{{ ai_gen_id }} {
@@ -497,6 +498,7 @@
                 </div>
               </div>
             </a>
+            {% render 'hulkapps-wishlist-collection-btn', productId: product.id, variantId: product.selected_or_first_available_variant.id %}
           </div>
         {% else %}
           <div class="ai-product-carousel-slide-{{ ai_gen_id }}">

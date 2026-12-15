@@ -72,8 +72,8 @@
             "background_color": "#f9f7f2",
             "border_color": "#e3e0d8",
             "border_radius": 4,
-            "padding": "12px 16px",
-            "font_size": 14
+            "padding": "8px 12px",
+            "font_size": 13
           }
         },
         "trust_badges_strip": {
@@ -103,6 +103,7 @@
         }
       },
       "block_order": [
+        "delivery_info",
         "vendor",
         "title",
         "hero_features_strip",
@@ -112,7 +113,6 @@
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
-        "delivery_info",
         "trust_badges_strip",
         "shipping_estimate",
         "description",

@@ -206,6 +206,7 @@
             </div>
           </div>
         {%- endif -%}
+        {% render 'hulkapps-wishlist-collection-btn', productId: card_product.id, variantId: card_product.selected_or_first_available_variant.id %}
         <div class="card__content">
           <div class="card__information">
             <h3

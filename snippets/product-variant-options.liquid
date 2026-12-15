@@ -18,6 +18,9 @@
 {% endcomment %}
 {%- liquid
   assign product_form_id = 'product-form-' | append: section.id
+  assign sel_opt1 = product.options_with_values[0].selected_value.name | default: product.options_with_values[0].selected_value
+  assign sel_opt2 = product.options_with_values[1].selected_value.name | default: product.options_with_values[1].selected_value
+  assign sel_opt3 = product.options_with_values[2].selected_value.name | default: product.options_with_values[2].selected_value
 -%}
 
 {%- for value in option.values -%}
@@ -94,8 +97,57 @@
       {% endif %}
       {{ input_dataset }}
     >
-    <label for="{{ input_id }}">
-      {{ value -}}
+    <label
+      for="{{ input_id }}"
+      {%- liquid
+        assign val_name = value.name | default: value
+        assign matched_variant = value.variant
+        if matched_variant == blank
+          assign t_opt1 = sel_opt1
+          assign t_opt2 = sel_opt2
+          assign t_opt3 = sel_opt3
+          if option.position == 1
+            assign t_opt1 = val_name
+          elsif option.position == 2
+            assign t_opt2 = val_name
+          elsif option.position == 3
+            assign t_opt3 = val_name
+          endif
+          for v in product.variants
+            assign match = true
+            if product.options.size >= 1 and v.option1 != t_opt1
+              assign match = false
+            endif
+            if product.options.size >= 2 and v.option2 != t_opt2
+              assign match = false
+            endif
+            if product.options.size >= 3 and v.option3 != t_opt3
+              assign match = false
+            endif
+            if match
+              assign matched_variant = v
+              break
+            endif
+          endfor
+        endif
+
+        assign variant_discount = 0
+        assign variant_savings_amount = 0
+        if matched_variant != blank and matched_variant.available and matched_variant.compare_at_price > matched_variant.price and matched_variant.compare_at_price > 0
+          assign variant_discount = matched_variant.compare_at_price | minus: matched_variant.price | times: 100.0 | divided_by: matched_variant.compare_at_price | round
+          assign variant_savings_amount = matched_variant.compare_at_price | minus: matched_variant.price
+        endif
+      -%}
+      class="pack-pill-label{% if variant_discount > 0 %} has-pack-discount{% endif %}"
+    >
+      {%- if variant_discount > 0 -%}
+        <span class="pack-discount-badge">{{ variant_discount }}% OFF</span>
+      {%- endif -%}
+      <span class="pack-variant-name">{{ value }}</span>
+      {%- if variant_discount > 0 -%}
+        {%- assign variant_savings_label = variant_savings_amount | money_without_trailing_zeros | replace: '₹ ', '₹' -%}
+        <span class="pack-savings-badge">SAVE {{ variant_savings_label }}</span>
+      {%- endif -%}
       {{ label_unavailable }}
     </label>
   {%- elsif picker_type == 'dropdown' or picker_type == 'swatch_dropdown' -%}

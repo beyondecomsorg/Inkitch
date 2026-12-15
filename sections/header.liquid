@@ -126,6 +126,94 @@
       padding-top: 0.5rem;
     }
   }
+  .header__icon-group {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .header__icon-group .header__icon {
+    position: relative !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  .header__icon-group .header__icon .svg-wrapper,
+  .header__icon-group .header__icon account-icon {
+    width: 24px !important;
+    height: 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .header__icon-group .header__icon svg,
+  .header__icon-group .header__icon .icon {
+    width: 24px !important;
+    height: 24px !important;
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  .header__icon-group .header__icon--cart .svg-wrapper,
+  .header__icon-group .header__icon--cart svg,
+  .header__icon-group .header__icon--cart .icon {
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  .header__icon-group .header__icon--cart svg,
+  .header__icon-group .header__icon--cart .icon {
+    transform: translateY(2px) !important;
+  }
+
+  .header__icon--wishlist .wishlist-count-badge,
+  .header__icon--cart .cart-count-bubble {
+    position: absolute !important;
+    top: 2px !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    border-radius: 50% !important;
+    background-color: #f60000 !important;
+    color: #ffffff !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    text-align: center !important;
+  }
+
+  .header__icon--cart .cart-count-bubble span {
+    font-size: 10px !important;
+    line-height: 16px !important;
+    height: auto !important;
+  }
+
+  @media screen and (max-width: 749px) {
+    .header__icon-group {
+      gap: 10px;
+    }
+  }
 </style>
 
 {%- style -%}
@@ -198,6 +286,25 @@
     .header__inline-menu .header__menu-item .icon-caret {
       right: 0.6rem;
     }
+  }
+
+  /* Let long submenu labels wrap within the dropdown instead of overflowing it. */
+  .header__inline-menu .header__submenu .header__menu-item {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  .header__inline-menu .header__submenu .header__menu-item > span {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  .header__inline-menu .header__submenu.list-menu--disclosure {
+    width: 26rem;
+    max-width: calc(100vw - 2rem);
+    box-sizing: border-box;
   }
 {%- endstyle -%}
 
@@ -350,35 +457,6 @@
       </div>
       {% render 'header-search', input_id: 'Search-In-Modal' %}
 
-      {%- if shop.customer_accounts_enabled -%}
-        <a
-          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-          class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}"
-          rel="nofollow"
-        >
-          {%- if section.settings.enable_customer_avatar -%}
-            <account-icon>
-              {%- if customer and customer.has_avatar? -%}
-                {{ customer | avatar }}
-              {%- else -%}
-                <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-              {%- endif -%}
-            </account-icon>
-          {%- else -%}
-            <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-          {%- endif -%}
-          <span class="visually-hidden">
-            {%- liquid
-              if customer
-                echo 'customer.account_fallback' | t
-              else
-                echo 'customer.log_in' | t
-              endif
-            -%}
-          </span>
-        </a>
-      {%- endif -%}
-
       {%- for block in section.blocks -%}
         {%- case block.type -%}
           {%- when '@app' -%}
@@ -386,22 +464,62 @@
         {%- endcase -%}
       {%- endfor -%}
 
-      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
-        {% if cart == empty %}
-          <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
-        {% else %}
-          <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
-        {% endif %}
-        <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
-        {%- if cart != empty -%}
-          <div class="cart-count-bubble">
-            {%- if cart.item_count < 100 -%}
-              <span aria-hidden="true">{{ cart.item_count }}</span>
+      <div class="header__icon-group">
+        {%- if shop.customer_accounts_enabled -%}
+          <a
+            href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+            class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}"
+            rel="nofollow"
+          >
+            {%- if section.settings.enable_customer_avatar -%}
+              <account-icon>
+                {%- if customer and customer.has_avatar? -%}
+                  {{ customer | avatar }}
+                {%- else -%}
+                  <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+                {%- endif -%}
+              </account-icon>
+            {%- else -%}
+              <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
             {%- endif -%}
-            <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
-          </div>
+            <span class="visually-hidden">
+              {%- liquid
+                if customer
+                  echo 'customer.account_fallback' | t
+                else
+                  echo 'customer.log_in' | t
+                endif
+              -%}
+            </span>
+          </a>
         {%- endif -%}
-      </a>
+
+        <a href="/apps/advanced-wishlist" class="header__icon header__icon--wishlist hulk-header-icon link focus-inset" aria-label="Wishlist">
+          <span class="svg-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="header-count count wishlist-count-badge" data-totalwishlistitems aria-hidden="true">0</span>
+          <span class="visually-hidden">Wishlist</span>
+        </a>
+        <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+          {% if cart == empty %}
+            <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
+          {% else %}
+            <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+          {% endif %}
+          <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+          {%- if cart != empty -%}
+            <div class="cart-count-bubble">
+              {%- if cart.item_count < 100 -%}
+                <span aria-hidden="true">{{ cart.item_count }}</span>
+              {%- endif -%}
+              <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+            </div>
+          {%- endif -%}
+        </a>
+      </div>
     </div>
   </header>
 </{{ header_tag }}>

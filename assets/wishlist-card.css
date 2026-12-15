@@ -1,0 +1,204 @@
+/* HulkApps wishlist button on product collection cards & product gallery. */
+.card__inner,
+media-gallery,
+[class^="ai-new-popular-card-host-"],
+[class^="ai-product-carousel-slide-"] {
+  position: relative !important;
+}
+
+.product-card-wrapper a.wishlist-btn,
+media-gallery a.wishlist-btn,
+a.grid-wishlist-btn,
+a[data-gridHulkList],
+[class^="ai-new-popular-card-host-"] > a:last-child,
+[class^="ai-product-carousel-slide-"] > a:last-child {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  left: auto !important;
+  z-index: 5 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.10) !important;
+  color: #30363a !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+.product-card-wrapper a.wishlist-btn:hover,
+media-gallery a.wishlist-btn:hover,
+a.grid-wishlist-btn:hover,
+a[data-gridHulkList]:hover,
+[class^="ai-new-popular-card-host-"] > a:last-child:hover,
+[class^="ai-product-carousel-slide-"] > a:last-child:hover {
+  transform: scale(1.04) !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14) !important;
+}
+
+@media screen and (max-width: 749px) {
+  .product-card-wrapper a.wishlist-btn,
+  media-gallery a.wishlist-btn,
+  a.grid-wishlist-btn,
+  a[data-gridHulkList],
+  [class^="ai-new-popular-card-host-"] > a:last-child,
+  [class^="ai-product-carousel-slide-"] > a:last-child {
+    top: 8px !important;
+    right: 8px !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    font-size: 20px !important;
+  }
+}
+
+.product-card-wrapper a.wishlist-btn > span,
+media-gallery a.wishlist-btn > span,
+a.grid-wishlist-btn > span,
+a[data-gridHulkList] > span,
+[class^="ai-new-popular-card-host-"] > a:last-child > span,
+[class^="ai-product-carousel-slide-"] > a:last-child > span {
+  display: none !important;
+}
+
+.product-card-wrapper a.wishlist-btn .wishlist_btn_icon,
+.product-card-wrapper a.wishlist-btn i,
+media-gallery a.wishlist-btn .wishlist_btn_icon,
+media-gallery a.wishlist-btn i,
+a.grid-wishlist-btn .wishlist_btn_icon,
+a.grid-wishlist-btn i,
+a[data-gridHulkList] .wishlist_btn_icon,
+a[data-gridHulkList] i,
+[class^="ai-new-popular-card-host-"] > a:last-child .wishlist_btn_icon,
+[class^="ai-new-popular-card-host-"] > a:last-child i,
+[class^="ai-product-carousel-slide-"] > a:last-child .wishlist_btn_icon,
+[class^="ai-product-carousel-slide-"] > a:last-child i {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: static !important;
+  color: inherit !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  transition: color 0.2s ease, transform 0.2s ease !important;
+}
+
+.product-card-wrapper a.wishlist-btn i::before,
+media-gallery a.wishlist-btn i::before,
+a.grid-wishlist-btn i::before,
+a[data-gridHulkList] i::before,
+[class^="ai-new-popular-card-host-"] > a:last-child i::before,
+[class^="ai-product-carousel-slide-"] > a:last-child i::before {
+  display: block !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.product-card-wrapper a.wishlist-btn svg,
+media-gallery a.wishlist-btn svg,
+a.grid-wishlist-btn svg,
+a[data-gridHulkList] svg,
+[class^="ai-new-popular-card-host-"] > a:last-child svg,
+[class^="ai-product-carousel-slide-"] > a:last-child svg {
+  width: 22px !important;
+  height: 22px !important;
+  display: block !important;
+}
+
+@media screen and (max-width: 749px) {
+  .product-card-wrapper a.wishlist-btn .wishlist_btn_icon,
+  .product-card-wrapper a.wishlist-btn i,
+  media-gallery a.wishlist-btn .wishlist_btn_icon,
+  media-gallery a.wishlist-btn i,
+  a.grid-wishlist-btn .wishlist_btn_icon,
+  a.grid-wishlist-btn i,
+  a[data-gridHulkList] .wishlist_btn_icon,
+  a[data-gridHulkList] i,
+  [class^="ai-new-popular-card-host-"] > a:last-child .wishlist_btn_icon,
+  [class^="ai-new-popular-card-host-"] > a:last-child i,
+  [class^="ai-product-carousel-slide-"] > a:last-child .wishlist_btn_icon,
+  [class^="ai-product-carousel-slide-"] > a:last-child i {
+    font-size: 20px !important;
+  }
+
+  .product-card-wrapper a.wishlist-btn svg,
+  media-gallery a.wishlist-btn svg,
+  a.grid-wishlist-btn svg,
+  a[data-gridHulkList] svg,
+  [class^="ai-new-popular-card-host-"] > a:last-child svg,
+  [class^="ai-product-carousel-slide-"] > a:last-child svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+.product-card-wrapper a.wishlist-btn[data-added="true"],
+.product-card-wrapper a.wishlist-btn.icon-wishlist-heart-full,
+.product-card-wrapper a.wishlist-btn .icon-wishlist-heart-full,
+media-gallery a.wishlist-btn[data-added="true"],
+media-gallery a.wishlist-btn.icon-wishlist-heart-full,
+media-gallery a.wishlist-btn .icon-wishlist-heart-full,
+a.grid-wishlist-btn[data-added="true"],
+a.grid-wishlist-btn.icon-wishlist-heart-full,
+a.grid-wishlist-btn .icon-wishlist-heart-full,
+a[data-gridHulkList][data-added="true"],
+[class^="ai-new-popular-card-host-"] > a:last-child[data-added="true"],
+[class^="ai-product-carousel-slide-"] > a:last-child[data-added="true"] {
+  color: #e30613 !important;
+}
+
+/* Product detail wishlist button below the buy buttons. */
+.product__info-container a.wishlist-btn:not([data-gridHulkList]) {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 12px 0 0 !important;
+  padding: 8px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #30363a !important;
+  font-size: 14px !important;
+  text-decoration: underline !important;
+}
+
+.product__info-container a.wishlist-btn:not([data-gridHulkList]) .wishlist_btn_icon,
+.product__info-container a.wishlist-btn:not([data-gridHulkList]) i {
+  font-size: 20px !important;
+}
+
+.product__info-container a.wishlist-btn:not([data-gridHulkList]) > span.count {
+  display: none !important;
+}
+
+.product__info-container a.wishlist-btn:not([data-gridHulkList])[data-added="true"],
+.product__info-container a.wishlist-btn:not([data-gridHulkList]).icon-wishlist-heart-full,
+.product__info-container a.wishlist-btn:not([data-gridHulkList]) .icon-wishlist-heart-full {
+  color: #e30613 !important;
+}
