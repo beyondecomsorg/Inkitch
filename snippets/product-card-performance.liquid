@@ -1,0 +1,813 @@
+{%- comment -%}
+
+  TIMEPADS - Performance Product Card Component
+
+  Redesigned to match reference design exactly (Image 2)
+
+  Zero CLS, Lightning Fast & 100% AJAX Add-to-Cart Compatible
+
+{%- endcomment -%}
+
+
+
+{%- liquid
+
+  assign current_variant = product.selected_or_first_available_variant
+  assign card_key = card_id | default: product.id
+  assign card_form_id = 'product_form_' | append: card_key
+
+  assign featured_img = current_variant.featured_media.preview_image | default: product.featured_media.preview_image | default: product.featured_image
+
+  
+
+  assign on_sale = false
+
+  if current_variant.compare_at_price > current_variant.price
+
+    assign on_sale = true
+
+  elsif product.compare_at_price > product.price
+
+    assign on_sale = true
+
+  endif
+
+
+
+  assign sold_out = true
+
+  if product.available
+
+    assign sold_out = false
+
+  endif
+
+  assign current_sold_out = false
+
+  if sold_out or current_variant.available == false
+
+    assign current_sold_out = true
+
+  endif
+
+
+
+  assign discount_percent = 0
+
+  if on_sale
+
+    assign comp_price = current_variant.compare_at_price | default: product.compare_at_price
+
+    assign curr_price = current_variant.price | default: product.price
+
+    if comp_price > curr_price
+
+      assign diff = comp_price | minus: curr_price
+
+      assign discount_percent = diff | times: 100 | divided_by: comp_price | round
+
+    endif
+
+  endif
+
+-%}
+
+
+
+<dynamic-card class="tp-perf-card{% if current_sold_out %} tp-perf-card--sold-out{% endif %}" data-product-id="{{ product.id }}">
+
+  <script type="application/json" data-product-variants>
+
+    [{%- for v in product.variants -%}{%- assign v_img_json = v.featured_media.preview_image | default: v.featured_image | default: v.image -%}{"id":{{ v.id }},"available":{{ v.available | json }},"price":{{ v.price }},"compare_at_price":{% if v.compare_at_price %}{{ v.compare_at_price }}{% else %}null{% endif %},"options":{{ v.options | json }},"option1":{{ v.option1 | json }},"option2":{{ v.option2 | json }},"option3":{{ v.option3 | json }},"image":{% if v_img_json != blank %}{{ v_img_json | image_url: width: 300, format: 'webp', quality: 80 | json }}{% else %}null{% endif %}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]
+
+  </script>
+
+
+
+  <div class="tp-perf-card__image-container">
+
+    <a href="{{ product.url }}" class="tp-perf-card__image-link" aria-label="{{ product.title | escape }}">
+
+      {%- if featured_img != blank -%}
+
+        {%- assign img_alt = featured_img.alt | default: product.title | escape -%}
+
+        <img
+
+          src="{{ featured_img | image_url: width: 220, format: 'webp', quality: 80 }}"
+
+          srcset="
+
+            {{ featured_img | image_url: width: 180, format: 'webp', quality: 80 }} 180w,
+
+            {{ featured_img | image_url: width: 220, format: 'webp', quality: 80 }} 220w,
+
+            {{ featured_img | image_url: width: 260, format: 'webp', quality: 80 }} 260w,
+
+            {{ featured_img | image_url: width: 300, format: 'webp', quality: 80 }} 300w,
+
+            {{ featured_img | image_url: width: 360, format: 'webp', quality: 80 }} 360w,
+
+            {{ featured_img | image_url: width: 480, format: 'webp', quality: 80 }} 480w
+
+          "
+
+          sizes="(min-width: 1200px) 260px, (min-width: 992px) 220px, (min-width: 768px) 33vw, 110px"
+
+          width="{{ featured_img.width | default: 260 }}"
+
+          height="{{ featured_img.height | default: 260 }}"
+
+          style="width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: contain;"
+
+          alt="{{ img_alt }}"
+
+          class="tp-perf-card__image"
+
+          data-default-src="{{ featured_img | image_url: width: 220, format: 'webp', quality: 80 }}"
+
+          data-default-srcset="{{ featured_img | image_url: width: 180, format: 'webp', quality: 80 }} 180w, {{ featured_img | image_url: width: 220, format: 'webp', quality: 80 }} 220w, {{ featured_img | image_url: width: 260, format: 'webp', quality: 80 }} 260w, {{ featured_img | image_url: width: 300, format: 'webp', quality: 80 }} 300w, {{ featured_img | image_url: width: 360, format: 'webp', quality: 80 }} 360w, {{ featured_img | image_url: width: 480, format: 'webp', quality: 80 }} 480w"
+
+          decoding="async"
+
+          {% if eagerload %}
+
+            loading="eager"
+
+            fetchpriority="high"
+
+          {% else %}
+
+            loading="lazy"
+
+          {% endif %}
+
+        >
+
+        {%- assign hover_img = product.images[1] | default: product.media[1].preview_image -%}
+        {%- if hover_img != blank -%}
+          {%- assign hover_img_alt = hover_img.alt | default: product.title | escape -%}
+          <img
+            src="{{ hover_img | image_url: width: 220, format: 'webp', quality: 80 }}"
+            srcset="
+              {{ hover_img | image_url: width: 180, format: 'webp', quality: 80 }} 180w,
+              {{ hover_img | image_url: width: 220, format: 'webp', quality: 80 }} 220w,
+              {{ hover_img | image_url: width: 260, format: 'webp', quality: 80 }} 260w,
+              {{ hover_img | image_url: width: 300, format: 'webp', quality: 80 }} 300w,
+              {{ hover_img | image_url: width: 360, format: 'webp', quality: 80 }} 360w,
+              {{ hover_img | image_url: width: 480, format: 'webp', quality: 80 }} 480w
+            "
+            sizes="(min-width: 1200px) 260px, (min-width: 992px) 220px, (min-width: 768px) 33vw, 110px"
+            width="{{ hover_img.width | default: 260 }}"
+            height="{{ hover_img.height | default: 260 }}"
+            style="width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: contain;"
+            alt="{{ hover_img_alt }}"
+            class="tp-perf-card__image tp-perf-card__image--hover"
+            loading="lazy"
+            decoding="async"
+          >
+        {%- endif -%}
+
+      {%- else -%}
+
+        {{ 'product-1' | placeholder_svg_tag: 'tp-perf-card__image tp-perf-card__image--placeholder' }}
+
+      {%- endif -%}
+
+    </a>
+
+
+
+    {%- if current_sold_out -%}
+
+      <span class="tp-perf-card__badge tp-perf-card__badge--sold" data-tp-card-badge>Out of Stock</span>
+
+    {%- elsif discount_percent > 0 -%}
+
+      <span class="tp-perf-card__badge" data-tp-card-badge>{{ discount_percent }}% OFF</span>
+
+    {%- else -%}
+
+      <span class="tp-perf-card__badge" data-tp-card-badge style="display:none"></span>
+
+    {%- endif -%}
+
+  </div>
+
+  {%- liquid
+
+    assign pcp_benefits = ''
+
+    assign hide_subtitle = false
+
+    if product.metafields.custom.benefits.value != blank
+
+      for b in product.metafields.custom.benefits.value
+
+        assign pcp_benefits = pcp_benefits | append: b | append: '|'
+
+      endfor
+
+    else
+
+      for tag in product.tags
+
+        assign t = tag | downcase
+
+        if t contains 'overnight'
+
+          unless pcp_benefits contains 'Overnight'
+
+            assign pcp_benefits = pcp_benefits | append: '🌙 Overnight Protection|'
+
+          endunless
+
+        elsif t contains 'rash'
+
+          unless pcp_benefits contains 'Rash Free'
+
+            assign pcp_benefits = pcp_benefits | append: '🛡 Rash Free Comfort|'
+
+          endunless
+
+        elsif t contains 'cotton'
+
+          unless pcp_benefits contains 'Cotton'
+
+            assign pcp_benefits = pcp_benefits | append: '🌿 Cotton Top Sheet|'
+
+          endunless
+
+        endif
+
+      endfor
+
+
+
+      if pcp_benefits == ''
+
+        assign p_title_dc = product.title | downcase
+
+        assign p_type_dc = product.type | downcase
+
+        if p_title_dc contains 'cream' or p_type_dc contains 'cream' or p_title_dc contains 'cramp'
+
+          assign pcp_benefits = '🌿 100% Natural & Safe|⚡ Fast Pain Relief|'
+
+        elsif p_title_dc contains 'cup' or p_type_dc contains 'cup'
+
+          assign pcp_benefits = '🛡️ Medical Grade Silicone|🌍 Eco-Friendly|'
+
+          assign hide_subtitle = true
+
+        elsif product.metafields.theme.cutline.value != blank
+
+          assign pcp_benefits = product.metafields.theme.cutline.value | prepend: '✨ ' | append: '|'
+
+          assign hide_subtitle = true
+
+        endif
+
+      endif
+
+    endif
+
+  -%}
+
+  {% comment %} {%- if pcp_benefits != '' -%}
+
+    <div class="tp-perf-card__benefits">
+
+      {%- assign pcb_list = pcp_benefits | split: '|' -%}
+
+      {%- for b in pcb_list limit:3 -%}
+
+    {%- if b != '' -%}<span class="tp-perf-card__benefit-pill">{{ b }}</span>{%- endif -%} 
+
+      {%- endfor -%}
+
+    </div>
+
+  {%- endif -%} {% endcomment %}
+
+
+
+  <div class="tp-perf-card__details">
+
+    {%- liquid
+
+      assign display_title = product.title
+
+      assign subtitle_text = product.metafields.theme.cutline.value | default: ''
+
+      if hide_subtitle
+
+        assign subtitle_text = ''
+
+      endif
+
+      if subtitle_text == blank and product.title contains ' | '
+
+        assign title_parts = product.title | split: ' | '
+
+        assign display_title = title_parts[0]
+
+        assign subtitle_text = title_parts[1]
+
+      endif
+
+    -%}
+
+    <a href="{{ product.url }}" class="tp-perf-card__title-link" style="text-align: left !important;">
+
+      <h3 class="tp-perf-card__title" style="text-align: left !important;">{{ display_title | escape }}</h3>
+
+      {%- if subtitle_text != blank -%}
+
+        {% comment %} <p class="tp-perf-card__subtitle" style="text-align: left !important;">{{ subtitle_text | escape }}</p> {% endcomment %}
+
+      {%- endif -%}
+
+      {%- liquid
+
+        assign short_info = product.metafields.custom.short_info_product.value | default: product.metafields.custom.short_info_product
+
+        if short_info == blank
+
+          assign short_info = product.metafields.custom.short_info.value | default: product.metafields.custom.short_info
+
+        endif
+
+        if short_info == blank
+
+          assign short_info = product.metafields.custom.short_description.value | default: product.metafields.custom.short_description
+
+        endif
+
+        if short_info == blank
+
+          assign short_info = product.metafields.custom.extra_info_about_product.value | default: product.metafields.custom.extra_info_about_product
+
+        endif
+
+        if short_info == blank
+
+          assign short_info = product.metafields.descriptors.subtitle.value | default: product.metafields.descriptors.subtitle
+
+        endif
+
+        if short_info == blank
+
+          assign short_info = product.metafields.theme.cutline.value | default: product.metafields.theme.cutline
+
+        endif
+
+        if short_info == blank and product.description != blank
+
+          assign short_info = product.description | strip_html | strip_newlines | strip
+
+        endif
+
+        if short_info == blank
+
+          assign p_title_dc = product.title | downcase
+
+          assign p_type_dc = product.type | downcase
+
+          if p_title_dc contains 'cream' or p_type_dc contains 'cream' or p_title_dc contains 'cramp'
+
+            assign short_info = 'Fast-acting pain relief cream made with natural Ayurvedic ingredients.'
+
+          elsif p_title_dc contains 'cup' or p_type_dc contains 'cup'
+
+            assign short_info = '100% medical-grade silicone menstrual cup for eco-friendly comfort.'
+
+          else
+
+            assign short_info = ''
+
+          endif
+
+        endif
+
+      -%}
+
+      {%- if short_info != blank -%}
+
+        <p class="tp-perf-card__short-info" style="text-align: left !important;">{{ short_info | strip_html | strip | escape }}</p>
+
+      {%- endif -%}
+
+    </a>
+
+
+
+    {%- liquid
+
+      assign j_badge = product.metafields.judgeme.badge | default: ''
+      assign j_rating = ''
+      assign j_count = 0
+      if j_badge contains "data-average-rating='"
+        assign j_rating = j_badge | split: "data-average-rating='" | last | split: "'" | first
+      elsif j_badge contains 'data-average-rating="'
+        assign j_rating = j_badge | split: 'data-average-rating="' | last | split: '"' | first
+      endif
+      if j_badge contains "data-number-of-reviews='"
+        assign j_count = j_badge | split: "data-number-of-reviews='" | last | split: "'" | first | plus: 0
+      elsif j_badge contains 'data-number-of-reviews="'
+        assign j_count = j_badge | split: 'data-number-of-reviews="' | last | split: '"' | first | plus: 0
+      endif
+
+      assign rating_val = product.metafields.reviews.rating.value.rating | default: product.metafields.reviews.rating.value | default: ''
+
+      assign rating_cnt = product.metafields.reviews.rating_count | default: 0
+
+      assign rating_cnt_num = rating_cnt | plus: 0
+
+      if j_count > 0 and j_rating != blank
+        assign rating_val = j_rating | plus: 0.0
+        assign rating_cnt_num = j_count
+      endif
+
+    -%}
+
+    {%- if rating_val != blank and rating_val != 0 -%}
+
+      <div class="tp-perf-card__rating" role="img" aria-label="Rated {{ rating_val }} out of 5">
+
+        {%- liquid
+
+          assign full_stars = rating_val | floor
+
+          assign rem = rating_val | minus: full_stars
+
+          assign has_half = false
+
+          if rem >= 0.3 and rem < 0.8
+
+            assign has_half = true
+
+          elsif rem >= 0.8
+
+            assign full_stars = full_stars | plus: 1
+
+          endif
+
+          if full_stars > 5
+
+            assign full_stars = 5
+
+            assign has_half = false
+
+          endif
+
+          assign half_target = full_stars | plus: 1
+
+        -%}
+
+        <span class="tp-perf-card__stars" aria-hidden="true">
+
+          {%- for i in (1..5) -%}
+
+            {%- if i <= full_stars -%}
+
+              <span class="tp-star tp-star--full">★</span>
+
+            {%- elsif has_half and i == half_target -%}
+
+              <span class="tp-star tp-star--half">★</span>
+
+            {%- else -%}
+
+              <span class="tp-star tp-star--empty">☆</span>
+
+            {%- endif -%}
+
+          {%- endfor -%}
+
+        </span>
+
+        <span class="tp-perf-card__rating-text">{{ rating_val | round: 1 }}{% if rating_cnt_num > 0 %} <span class="tp-rating-count">({{ rating_cnt_num }})</span>{% endif %}</span>
+
+      </div>
+
+    {%- endif -%}
+
+
+
+    <!-- ── PROMOTIONAL BANNER IMAGE ── -->
+
+    {% comment %} <div class="tp-crunchies-banner" style="margin: 10px 0 12px; width: 100%;">
+
+      <img
+
+        src="https://cdn.shopify.com/s/files/1/0845/7886/1371/files/a-13_3.jpg?v=1789104913"
+
+        alt="Special Offer - Enjoy Complimentary Gift"
+
+        class="tp-crunchies-banner-img"
+
+        width="600"
+
+        height="120"
+
+        style="width: 100%; height: auto; display: block; border-radius: 12px; object-fit: contain; aspect-ratio: 5/1;"
+
+        loading="lazy"
+
+        decoding="async"
+
+      >
+
+    </div> {% endcomment %}
+
+
+
+    <div class="tp-perf-card__variants-grid{% if product.variants.size == 1 %} tp-perf-card__variants-grid--single{% elsif product.variants.size == 3 %} tp-perf-card__variants-grid--three{% endif %}">
+
+      {%- for variant in product.variants -%}
+
+        {%- liquid
+
+          assign pcp_v_price = variant.price
+
+          assign pcp_v_compare = variant.compare_at_price
+
+          assign pcp_v_discount = 0
+
+          if pcp_v_compare and pcp_v_compare > pcp_v_price
+
+            assign pcp_v_disc_amt = pcp_v_compare | minus: pcp_v_price
+
+            assign pcp_v_discount = pcp_v_disc_amt | times: 100 | divided_by: pcp_v_compare | round
+
+          endif
+
+
+
+          assign is_selected = false
+
+          if variant.id == current_variant.id
+
+            assign is_selected = true
+
+          endif
+
+          assign v_img = variant.featured_media.preview_image | default: variant.featured_image | default: variant.image
+
+        -%}
+
+        <span class="tp-variant-card-wrapper">
+
+          <input
+
+            type="radio"
+
+            name="variant-select-{{ card_key }}"
+
+            value="{{ variant.id }}"
+
+            id="variant-{{ card_key }}-{{ variant.id }}"
+
+            data-variant-id="{{ variant.id }}"
+
+            data-available="{{ variant.available }}"
+
+            data-variant-image="{% if v_img != blank %}{{ v_img | image_url: width: 300, format: 'webp', quality: 80 }}{% endif %}"
+
+            data-variant-image-srcset="{% if v_img != blank %}{{ v_img | image_url: width: 180, format: 'webp', quality: 80 }} 180w, {{ v_img | image_url: width: 220, format: 'webp', quality: 80 }} 220w, {{ v_img | image_url: width: 260, format: 'webp', quality: 80 }} 260w, {{ v_img | image_url: width: 300, format: 'webp', quality: 80 }} 300w, {{ v_img | image_url: width: 360, format: 'webp', quality: 80 }} 360w{% endif %}"
+
+            class="variant-radio-input tp-perf-card__radio-input"
+
+            style="display: none !important; position: absolute; opacity: 0; pointer-events: none;"
+
+            {% if is_selected %}checked="checked"{% endif %}
+
+          >
+
+          <label
+
+            for="variant-{{ card_key }}-{{ variant.id }}"
+
+            class="tp-variant-card{% unless variant.available %} tp-variant-card--sold-out{% endunless %}"
+
+            {% unless variant.available %}aria-label="{{ variant.title | escape }} - Out of Stock"{% endunless %}
+
+            style="color: #000000 !important;"
+
+          >
+
+            {%- if pcp_v_discount > 0 -%}
+
+              <div class="discount variant-discount">{{ pcp_v_discount }}% off</div>
+
+            {%- endif -%}
+
+
+
+            {%- liquid
+              assign v_display = variant.title
+              if v_display contains 'Default Title' or v_display == 'Title'
+                assign v_display = ''
+              endif
+              assign v_display_clean = v_display | replace: ' + ', ' & '
+            -%}
+
+            {%- if v_display_clean != blank -%}
+              {%- if v_display_clean contains ' Buy ' or v_display_clean contains ' buy ' or v_display_clean contains 'BUY ' -%}
+                {%- assign v_split_buy = ' Buy ' -%}
+                {%- if v_display_clean contains ' buy ' -%}
+                  {%- assign v_split_buy = ' buy ' -%}
+                {%- elsif v_display_clean contains 'BUY ' -%}
+                  {%- assign v_split_buy = 'BUY ' -%}
+                {%- endif -%}
+                {%- assign v_parts = v_display_clean | split: v_split_buy -%}
+                <div class="variant-name" style="display:flex; align-items:center; justify-content:center; gap:3px; width:100%; color:#000000 !important; line-height:1.2; text-align:center; white-space:nowrap;">
+                  <span style="color:#000000 !important; white-space:nowrap;">{{ v_parts[0] | strip }}</span>
+                  <span style="color:#000000 !important; white-space:nowrap; font-weight:700;">Buy {{ v_parts[1] | strip }}</span>
+                </div>
+              {%- else -%}
+                <div class="variant-name" style="display:flex; align-items:center; justify-content:center; gap:6px; width:100%; color:#000000 !important; white-space:nowrap; text-align:center;">
+                  <span style="color:#000000 !important; white-space:nowrap;">{{ v_display_clean }}</span>
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+
+          </label>
+
+        </span>
+
+      {%- endfor -%}
+
+    </div>
+
+
+
+    {%- liquid
+
+      assign price_row_current = current_variant.price
+
+      assign price_row_compare = current_variant.compare_at_price
+
+      assign price_row_has_compare = false
+
+      assign price_row_discount = 0
+
+      if price_row_compare and price_row_compare > price_row_current
+
+        assign price_row_has_compare = true
+
+        assign price_row_disc_amt = price_row_compare | minus: price_row_current
+
+        assign price_row_discount = price_row_disc_amt | times: 100 | divided_by: price_row_compare | round
+
+      endif
+
+      assign price_row_unit = current_variant.unit_price
+
+    -%}
+
+    <div class="tp-perf-card__price-row" data-tp-price-row>
+
+      <div class="tp-perf-card__price-main" style="display:flex; align-items:center; gap:6px; flex-wrap:nowrap;">
+
+        <span class="tp-perf-card__price-current" data-tp-current>₹{{ price_row_current | money_without_trailing_zeros | remove: '₹' | remove: 'Rs.' | strip }}</span>
+
+        {%- if price_row_has_compare -%}
+
+          <span class="tp-perf-card__price-compare" data-tp-compare>₹{{ price_row_compare | money_without_trailing_zeros | remove: '₹' | remove: 'Rs.' | strip }}</span>
+
+          {%- assign save_amt = price_row_compare | minus: price_row_current -%}
+
+          <span class="tp-perf-card__save" data-tp-save>Save ₹{{ save_amt | money_without_trailing_zeros | remove: '₹' | remove: 'Rs.' | strip }}</span>
+
+        {%- else -%}
+
+          <span class="tp-perf-card__price-compare" data-tp-compare style="display:none"></span>
+
+          <span class="tp-perf-card__price-discount" data-tp-discount style="display:none"></span>
+
+          <span class="tp-perf-card__save" data-tp-save style="display:none"></span>
+
+        {%- endif -%}
+
+      </div>
+
+      {%- if price_row_unit -%}
+
+        <span class="tp-perf-card__unit-price" data-tp-unit style="font-size:11px; color:#8a8a8a;">₹{{ price_row_unit | money_without_trailing_zeros | remove: '₹' | strip }}/{{ current_variant.unit_price_measurement.reference_unit }}</span>
+
+      {%- else -%}
+
+        <span class="tp-perf-card__unit-price" data-tp-unit style="display:none"></span>
+
+      {%- endif -%}
+
+    </div>
+
+
+
+    <div class="tp-perf-card__footer">
+
+      <div style="display:flex; gap:8px; align-items:center;">
+
+        <div class="tp-perf-card__qty" data-pcp-qty>
+
+          <button type="button" class="tp-qty-btn" data-qty-minus aria-label="Decrease">−</button>
+
+          <span class="tp-qty-num" data-qty-display>1</span>
+
+          <button type="button" class="tp-qty-btn" data-qty-plus aria-label="Increase">+</button>
+
+        </div>
+
+        <div class="tp-split-price" style="display:none">
+
+          <div class="variant-price-wrapper">
+
+            <span class="current-price">
+
+              ₹{{ current_variant.price | divided_by: 100 }}
+
+            </span>
+
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+
+              <span class="compare-at-price">
+
+                ₹{{ current_variant.compare_at_price | divided_by: 100 }}
+
+              </span>
+
+            {%- endif -%}
+
+          </div>
+
+        </div>
+
+
+
+        <div class="tp-split-atc" style="flex:1" x-data="productAddButtonForm()">
+
+          {%- form 'product', product, id: card_form_id, class: 'tp-perf-card__form', data-product-form: '' -%}
+
+            <input type="hidden" name="id" value="{{ current_variant.id }}" class="tp-perf-card__hidden-id">
+
+            
+
+            <button
+
+              type="submit"
+
+              name="add"
+
+              add-to-cart
+
+              data-add-to-cart
+
+              class="add-to-cart-button-for-product-card tp-perf-card__atc-btn"
+
+              data-selected-value-data-value="{{ current_variant.id }}"
+
+              {% if current_sold_out %}disabled="disabled"{% endif %}
+
+              aria-label="{% if current_sold_out %}Out of Stock{% else %}ADD TO CART{% endif %}"
+
+            >
+
+              <span class="btn-state-ready" style="display:flex; align-items:center; gap:6px; justify-content:center;">
+
+                <svg class="tp-atc-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-13z"/><path d="M6 6L5 2H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+
+                <span class="tp-atc-text">{% if current_sold_out %}Out of Stock{% else %}<span class="mobile-hide">ADD TO CART</span><span class="desktop-hide">ADD</span>{% endif %}</span>
+
+              </span>
+
+              <span class="btn-state-loading" style="display: none;">
+
+                Adding...
+
+              </span>
+
+            </button>
+
+          {%- endform -%}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</dynamic-card>
+
+{%- comment -%}
+
+  Style and variant update scripts moved to sections/section-collection.liquid to be rendered exactly once,
+
+  avoiding HTML bloat inside the product grid loop (saves ~10 KB of HTML markup per card).
+
+{%- endcomment -%}
+
