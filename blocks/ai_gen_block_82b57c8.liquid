@@ -464,7 +464,13 @@
 
     .ai-new-popular-card-host-{{ ai_gen_id }} {
       position: relative;
-      min-width: 0;
+      flex: 0 0 65%;
+      min-width: 220px;
+      scroll-snap-align: start;
+    }
+
+    .ai-new-popular-card-{{ ai_gen_id }} {
+      width: 100%;
     }
 
     .ai-new-popular-card-link-wrapper-{{ ai_gen_id }}:hover .ai-new-popular-card-title-{{ ai_gen_id }} {
