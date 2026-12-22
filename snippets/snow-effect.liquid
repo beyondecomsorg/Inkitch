@@ -1,0 +1,250 @@
+{% comment %}
+  Lightweight 3D Snow Effect
+  - Deferred via requestIdleCallback so it does not impact LCP, CLS, or page load speed.
+  - Uses pre-rendered offscreen 3D crystal & bokeh sprites with subtle icy-blue contrast
+    so snowflakes are clearly visible on both light/white and dark backgrounds.
+  - Respects prefers-reduced-motion and pauses when tab is hidden.
+{% endcomment %}
+<canvas
+  id="inkitch-snow-3d"
+  aria-hidden="true"
+  style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;contain:strict;"
+></canvas>
+
+<script>
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (navigator.connection && navigator.connection.saveData) return;
+
+    function initSnow3D() {
+      var canvas = document.getElementById('inkitch-snow-3d');
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+
+      var width = 0;
+      var height = 0;
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      var flakes = [];
+      var rafId = null;
+      var running = false;
+      var lastTime = 0;
+
+      // Pre-render 3 high-contrast sprites (near crystal, mid crystal, far bokeh)
+      var sprites = [
+        createCrystalSprite(48, true),
+        createCrystalSprite(32, false),
+        createBokehSprite(20)
+      ];
+
+      function createCrystalSprite(size, detailed) {
+        var c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        var sctx = c.getContext('2d');
+        var half = size / 2;
+        var r = half * 0.78;
+
+        // Soft cool-blue halo so white crystal is visible on bright/white backgrounds
+        var grad = sctx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, 'rgba(140, 185, 230, 0.5)');
+        grad.addColorStop(0.55, 'rgba(165, 205, 240, 0.25)');
+        grad.addColorStop(1, 'rgba(165, 205, 240, 0)');
+        sctx.fillStyle = grad;
+        sctx.beginPath();
+        sctx.arc(half, half, half, 0, Math.PI * 2);
+        sctx.fill();
+
+        sctx.translate(half, half);
+        sctx.lineCap = 'round';
+
+        // Subtle icy-slate outline pass for crisp contrast on white/cream
+        drawCrystalArms(sctx, r, detailed, 'rgba(105, 145, 185, 0.55)', Math.max(2.4, size * 0.095));
+        // Bright white snow crystal pass
+        drawCrystalArms(sctx, r, detailed, 'rgba(255, 255, 255, 0.98)', Math.max(1.3, size * 0.055));
+
+        return c;
+      }
+
+      function drawCrystalArms(sctx, r, detailed, strokeStyle, lineWidth) {
+        sctx.strokeStyle = strokeStyle;
+        sctx.lineWidth = lineWidth;
+        for (var i = 0; i < 6; i++) {
+          sctx.save();
+          sctx.rotate((Math.PI / 3) * i);
+          sctx.beginPath();
+          sctx.moveTo(0, 0);
+          sctx.lineTo(0, -r);
+          if (detailed) {
+            sctx.moveTo(0, -r * 0.45);
+            sctx.lineTo(-r * 0.24, -r * 0.66);
+            sctx.moveTo(0, -r * 0.45);
+            sctx.lineTo(r * 0.24, -r * 0.66);
+            sctx.moveTo(0, -r * 0.72);
+            sctx.lineTo(-r * 0.16, -r * 0.87);
+            sctx.moveTo(0, -r * 0.72);
+            sctx.lineTo(r * 0.16, -r * 0.87);
+          } else {
+            sctx.moveTo(0, -r * 0.52);
+            sctx.lineTo(-r * 0.22, -r * 0.74);
+            sctx.moveTo(0, -r * 0.52);
+            sctx.lineTo(r * 0.22, -r * 0.74);
+          }
+          sctx.stroke();
+          sctx.restore();
+        }
+      }
+
+      function createBokehSprite(size) {
+        var c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        var sctx = c.getContext('2d');
+        var half = size / 2;
+        var grad = sctx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+        grad.addColorStop(0.45, 'rgba(170, 210, 245, 0.65)');
+        grad.addColorStop(0.75, 'rgba(120, 165, 210, 0.25)');
+        grad.addColorStop(1, 'rgba(120, 165, 210, 0)');
+        sctx.fillStyle = grad;
+        sctx.beginPath();
+        sctx.arc(half, half, half, 0, Math.PI * 2);
+        sctx.fill();
+        return c;
+      }
+
+      function resize() {
+        width = window.innerWidth || document.documentElement.clientWidth;
+        height = window.innerHeight || document.documentElement.clientHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnFlake(randomY) {
+        // z in [0.15, 1.0]: smaller z = closer to camera (bigger, faster, brighter)
+        var z = 0.15 + Math.random() * 0.85;
+        var depthScale = 1 / (z * 1.25 + 0.25);
+        var spriteIdx = z < 0.42 ? 0 : (z < 0.72 ? 1 : 2);
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -28 - Math.random() * 40,
+          z: z,
+          size: (7.5 + Math.random() * 6.5) * depthScale,
+          vy: (28 + Math.random() * 26) * depthScale,
+          vx: (Math.random() - 0.5) * 16 * depthScale,
+          swayAmp: (10 + Math.random() * 16) * depthScale,
+          swaySpeed: 0.65 + Math.random() * 1.1,
+          phase: Math.random() * Math.PI * 2,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 1.2,
+          tiltPhase: Math.random() * Math.PI * 2,
+          alpha: Math.min(0.98, 0.55 + (1 - z) * 0.45),
+          sprite: sprites[spriteIdx],
+          isCrystal: spriteIdx < 2
+        };
+      }
+
+      function initFlakes() {
+        var isMobile = width < 750;
+        var count = isMobile ? 48 : 95;
+        flakes = new Array(count);
+        for (var i = 0; i < count; i++) {
+          flakes[i] = spawnFlake(true);
+        }
+      }
+
+      function step(now) {
+        if (!running) return;
+        if (!lastTime) lastTime = now;
+        var dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.phase += f.swaySpeed * dt;
+          f.rot += f.rotSpeed * dt;
+          f.tiltPhase += f.swaySpeed * 0.9 * dt;
+          f.y += f.vy * dt;
+          f.x += (f.vx + Math.sin(f.phase) * f.swayAmp) * dt;
+
+          if (f.y > height + 30) {
+            flakes[i] = spawnFlake(false);
+            continue;
+          }
+          if (f.x > width + 30) f.x = -26;
+          else if (f.x < -30) f.x = width + 26;
+
+          ctx.globalAlpha = f.alpha;
+          if (f.isCrystal) {
+            // 3D tumbling perspective via rotation + vertical foreshortening
+            var tiltY = 0.55 + 0.45 * Math.abs(Math.cos(f.tiltPhase));
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.rot);
+            ctx.scale(1, tiltY);
+            ctx.drawImage(f.sprite, -f.size * 0.5, -f.size * 0.5, f.size, f.size);
+            ctx.restore();
+          } else {
+            ctx.drawImage(f.sprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        rafId = window.requestAnimationFrame(step);
+      }
+
+      function start() {
+        if (running || document.hidden) return;
+        running = true;
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(step);
+      }
+
+      function stop() {
+        running = false;
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      var resizeTimer = null;
+      window.addEventListener('resize', function () {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          var prevMobile = width < 750;
+          resize();
+          if (prevMobile !== (width < 750)) {
+            initFlakes();
+          }
+        }, 200);
+      }, { passive: true });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) stop();
+        else start();
+      });
+
+      resize();
+      initFlakes();
+      start();
+    }
+
+    function scheduleInit() {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(initSnow3D, { timeout: 2000 });
+      } else {
+        setTimeout(initSnow3D, 800);
+      }
+    }
+
+    if (document.readyState === 'complete') {
+      scheduleInit();
+    } else {
+      window.addEventListener('load', scheduleInit, { once: true });
+    }
+  })();
+</script>

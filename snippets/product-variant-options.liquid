@@ -143,6 +143,16 @@
       {%- if variant_discount > 0 -%}
         <span class="pack-discount-badge">{{ variant_discount }}% OFF</span>
       {%- endif -%}
+      {%- if matched_variant != blank and matched_variant.featured_image != blank -%}
+        <img
+          src="{{ matched_variant.featured_image | image_url: width: 120 }}"
+          alt="{{ value | escape }}"
+          width="52"
+          height="52"
+          loading="lazy"
+          class="pack-variant-thumb"
+        >
+      {%- endif -%}
       <span class="pack-variant-name">{{ value }}</span>
       {%- if variant_discount > 0 -%}
         {%- assign variant_savings_label = variant_savings_amount | money_without_trailing_zeros | replace: '₹ ', '₹' -%}

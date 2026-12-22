@@ -527,6 +527,16 @@
       line-height: 1.15 !important;
     }
 
+    .pack-variant-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      object-fit: cover;
+      background-color: #ffffff;
+      display: block;
+      flex-shrink: 0;
+    }
+
     .pack-variant-name {
       display: block;
       font-size: 1.35rem;
@@ -543,8 +553,8 @@
       align-items: center;
       justify-content: center;
       transform: none;
-      background-color: #F5C45E;
-      color: #4A3510;
+      background-color: #E2F6EA;
+      color: #107C41;
       border: none;
       font-size: 0.9rem;
       font-weight: 700;
@@ -557,7 +567,55 @@
     }
 
     .pack-savings-badge {
-      background-color: #FFF3D2;
+      background-color: #FFF1F2;
+      color: #E30613;
+    }
+
+    .product-form__input--pill input[type='radio']:checked + label.pack-pill-label .pack-savings-badge {
+      background-color: #ffffff;
+      color: #E30613;
+    }
+
+    @media screen and (max-width: 749px) {
+      .product-form__input.product-form__input--pill {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: stretch !important;
+        gap: 0.6rem !important;
+      }
+
+      .product-form__input.product-form__input--pill > .form__label {
+        flex: 0 0 100%;
+        width: 100%;
+        margin-bottom: 0.2rem !important;
+      }
+
+      .product-form__input--pill input[type='radio'] + label.pack-pill-label {
+        flex: 0 0 calc((100% - 1.2rem) / 3) !important;
+        width: calc((100% - 1.2rem) / 3) !important;
+        min-width: 0 !important;
+        min-height: 7.4rem !important;
+        padding: 0.6rem 0.4rem !important;
+        margin: 0 !important;
+        gap: 0.35rem !important;
+        border-radius: 1.2rem !important;
+      }
+
+      .pack-variant-thumb {
+        width: 42px;
+        height: 42px;
+        border-radius: 6px;
+      }
+
+      .pack-variant-name {
+        font-size: 1.2rem;
+      }
+
+      .pack-discount-badge,
+      .pack-savings-badge {
+        font-size: 0.78rem;
+        padding: 2px 5px;
+      }
     }
     
     /* Quantity selector overrides */

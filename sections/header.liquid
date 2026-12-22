@@ -211,7 +211,59 @@
 
   @media screen and (max-width: 749px) {
     .header__icon-group {
-      gap: 10px;
+      gap: 4px !important;
+    }
+
+    .header__icon-group .header__icon,
+    .header__icons .header__search .header__icon {
+      width: 32px !important;
+      height: 32px !important;
+      min-width: 32px !important;
+      min-height: 32px !important;
+    }
+
+    .header__icon-group .header__icon .svg-wrapper,
+    .header__icon-group .header__icon account-icon,
+    .header__icons .header__search .svg-wrapper {
+      width: 18px !important;
+      height: 18px !important;
+    }
+
+    .header__icon-group .header__icon svg,
+    .header__icon-group .header__icon .icon,
+    .header__icons .header__search svg,
+    .header__icons .header__search .icon {
+      width: 18px !important;
+      height: 18px !important;
+    }
+
+    .header__icon-group .header__icon--cart .svg-wrapper,
+    .header__icon-group .header__icon--cart svg,
+    .header__icon-group .header__icon--cart .icon {
+      width: 32px !important;
+      height: 32px !important;
+    }
+
+    .header__icon-group .header__icon--cart svg,
+    .header__icon-group .header__icon--cart .icon {
+      transform: translateY(1.5px) !important;
+    }
+
+    .header__icon--wishlist .wishlist-count-badge,
+    .header__icon--cart .cart-count-bubble {
+      width: 14px !important;
+      height: 14px !important;
+      min-width: 14px !important;
+      min-height: 14px !important;
+      font-size: 9px !important;
+      line-height: 14px !important;
+      top: 1px !important;
+      right: -1px !important;
+    }
+
+    .header__icon--cart .cart-count-bubble span {
+      font-size: 9px !important;
+      line-height: 14px !important;
     }
   }
 </style>
