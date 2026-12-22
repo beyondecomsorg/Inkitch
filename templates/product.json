@@ -103,7 +103,6 @@
         }
       },
       "block_order": [
-        "delivery_info",
         "vendor",
         "title",
         "hero_features_strip",
@@ -113,6 +112,7 @@
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
+        "delivery_info",
         "trust_badges_strip",
         "shipping_estimate",
         "description",
