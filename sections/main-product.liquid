@@ -509,22 +509,36 @@
       box-shadow: 0 4px 12px rgba(246, 0, 0, 0.2) !important;
     }
 
+    .product-form__input.product-form__input--pill {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: stretch !important;
+      gap: 0.8rem !important;
+    }
+
+    .product-form__input.product-form__input--pill > .form__label {
+      flex: 0 0 100%;
+      width: 100%;
+      margin-bottom: 0.2rem !important;
+    }
+
     .product-form__input--pill input[type='radio'] + label.pack-pill-label {
-      display: inline-flex !important;
+      display: flex !important;
       flex-direction: column !important;
       align-items: center !important;
-      justify-content: center !important;
+      justify-content: flex-start !important;
       gap: 0.5rem !important;
       box-sizing: border-box !important;
-      min-width: 10.8rem !important;
+      flex: 0 0 calc((100% - 1.6rem) / 3) !important;
+      width: calc((100% - 1.6rem) / 3) !important;
+      min-width: 0 !important;
       min-height: 8.4rem !important;
-      padding: 0.8rem 1rem !important;
-      margin: 0.4rem 0.7rem 0.8rem 0 !important;
+      padding: 0.8rem 0.8rem !important;
+      margin: 0 !important;
       border-radius: 1.4rem !important;
       position: relative !important;
       overflow: visible !important;
-      vertical-align: top !important;
-      line-height: 1.15 !important;
+      line-height: 1.2 !important;
     }
 
     .pack-variant-thumb {
@@ -539,10 +553,13 @@
 
     .pack-variant-name {
       display: block;
-      font-size: 1.35rem;
+      width: 100%;
+      font-size: 1.3rem;
       font-weight: 600;
-      line-height: 1.2;
+      line-height: 1.25;
       white-space: normal;
+      word-break: break-word;
+      overflow-wrap: break-word;
       text-align: center;
     }
 
@@ -569,6 +586,7 @@
     .pack-savings-badge {
       background-color: #FFF1F2;
       color: #E30613;
+      margin-top: auto;
     }
 
     .product-form__input--pill input[type='radio']:checked + label.pack-pill-label .pack-savings-badge {
@@ -578,25 +596,14 @@
 
     @media screen and (max-width: 749px) {
       .product-form__input.product-form__input--pill {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: stretch !important;
         gap: 0.6rem !important;
-      }
-
-      .product-form__input.product-form__input--pill > .form__label {
-        flex: 0 0 100%;
-        width: 100%;
-        margin-bottom: 0.2rem !important;
       }
 
       .product-form__input--pill input[type='radio'] + label.pack-pill-label {
         flex: 0 0 calc((100% - 1.2rem) / 3) !important;
         width: calc((100% - 1.2rem) / 3) !important;
-        min-width: 0 !important;
         min-height: 7.4rem !important;
         padding: 0.6rem 0.4rem !important;
-        margin: 0 !important;
         gap: 0.35rem !important;
         border-radius: 1.2rem !important;
       }
@@ -608,7 +615,8 @@
       }
 
       .pack-variant-name {
-        font-size: 1.2rem;
+        font-size: 1.15rem;
+        line-height: 1.2;
       }
 
       .pack-discount-badge,
