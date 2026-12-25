@@ -43,6 +43,16 @@
     "image_banner_NUQwep": {
       "type": "image-banner",
       "blocks": {
+        "slide_zahrAj": {
+          "type": "slide",
+          "settings": {
+            "desktop_image": "shopify://shop_images/InKitch_Christmas_Kitchen_Sale.png",
+            "mobile_image": "shopify://shop_images/inKitch_Christmas_New_Year_Sale.png",
+            "heading": "",
+            "button_label": "",
+            "button_link": "shopify://collections/best-sellers"
+          }
+        },
         "slide_NFGGUj": {
           "type": "slide",
           "settings": {
@@ -65,6 +75,7 @@
         }
       },
       "block_order": [
+        "slide_zahrAj",
         "slide_NFGGUj",
         "slide_XywRg6"
       ],
