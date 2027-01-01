@@ -294,20 +294,29 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
 
+    .header__inline-menu {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+
     .header__inline-menu > .list-menu--inline {
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       justify-content: center;
       align-items: center;
+      row-gap: 0.2rem;
+      width: 100%;
       max-width: 100%;
     }
 
     .header__inline-menu > .list-menu--inline > li {
       flex-shrink: 0;
+      max-width: 100%;
     }
 
     .header__inline-menu .header__menu-item {
       white-space: nowrap;
-      padding: 0.8rem 0.55rem;
+      padding: 0.7rem 0.5rem;
       font-size: 1.15rem;
       color: #000000;
     }
@@ -317,15 +326,30 @@
     }
 
     .header__inline-menu summary.list-menu__item {
-      padding-right: 1.7rem;
+      padding-right: 1.6rem;
     }
 
     .header__inline-menu .header__menu-item .icon-caret {
-      right: 0.45rem;
+      right: 0.4rem;
     }
   }
 
   @media screen and (min-width: 1200px) {
+    .header__inline-menu .header__menu-item {
+      padding: 0.8rem 0.65rem;
+      font-size: 1.25rem;
+    }
+
+    .header__inline-menu summary.list-menu__item {
+      padding-right: 1.85rem;
+    }
+
+    .header__inline-menu .header__menu-item .icon-caret {
+      right: 0.5rem;
+    }
+  }
+
+  @media screen and (min-width: 1440px) {
     .header__inline-menu .header__menu-item {
       padding: 0.9rem 0.85rem;
       font-size: 1.3rem;
